@@ -32,9 +32,10 @@ class FormatPicker extends BaseFloat {
     const { eventCenter } = this.muya
     super.listen()
     eventCenter.subscribe('muya-format-picker', ({ reference, formats }) => {
+      clearTimeout(this.showTimer)
       if (reference) {
         this.formats = formats
-        setTimeout(() => {
+        this.showTimer = setTimeout(() => {
           this.show(reference)
           this.render()
         }, 0)
