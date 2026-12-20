@@ -1,6 +1,6 @@
 .ag-emoji-picker {
   width: 348px;
-  max-height: 350px;
+  max-height: min(350px, var(--ag-float-height, 350px));
   overflow-y: auto;
 }
 

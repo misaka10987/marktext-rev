@@ -1,6 +1,7 @@
 .ag-quick-insert {
   width: 360px;
-  max-height: 307px;
+  box-sizing: border-box;
+  max-height: min(327px, var(--ag-float-height, 327px));
   padding: 0 0 20px 0;
   overflow-y: auto;
 }

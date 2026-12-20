@@ -224,3 +224,81 @@ test('Emoji preview resolves old and new aliases without rewriting the source', 
     await expect(page.locator('.source-code')).toContainText(markdown)
   })
 })
+
+test('Quick insert follows the editor, resizes and closes without leaving an active popup', async () => {
+  await withEditor(async (app, page) => {
+    const file = test.info().outputPath('popup.md')
+    await writeFile(file, 'start\n\n' + 'paragraph\n\n'.repeat(70) + 'end')
+    await app.evaluate(({ BrowserWindow, ipcMain }, path) => {
+      ipcMain.emit('app-open-file-by-id', BrowserWindow.getAllWindows()[0].id, path)
+    }, file)
+    const editor = page.locator('.editor-component')
+    await expect(editor).toContainText('start')
+    // Select a known paragraph instead of relying on OS-specific document navigation.
+    const openAt = async text => {
+      const target = editor.getByText(text, { exact: true }).last()
+      await target.evaluate(el => el.scrollIntoView({ block: 'center' }))
+      await target.selectText()
+      await page.keyboard.insertText('@')
+    }
+    await openAt('start')
+    const box = page.locator('.ag-float-wrapper:has(.ag-quick-insert)')
+    await expect(box).toHaveAttribute('data-placement', 'bottom-start')
+    await expect(box).toHaveCSS('opacity', '1')
+    await expect(box.locator('.ag-popper-arrow')).toBeInViewport()
+    const initial = await box.boundingBox()
+    await page.keyboard.insertText('table')
+    await expect.poll(async () => (await box.boundingBox())?.height).toBeLessThan(initial.height)
+    await editor.evaluate(el => { el.scrollTop += 12 })
+    await expect.poll(async () => (await box.boundingBox())?.y).toBeCloseTo(initial.y - 12, 0)
+    await editor.evaluate(el => { el.scrollTop += 55 })
+    await expect(box).toBeHidden()
+    await expect(box).not.toHaveAttribute('data-placement')
+    await openAt('end')
+    await expect(box).toHaveAttribute('data-placement', 'top-start')
+    await expect(box).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press('Escape')
+    await expect(box).toBeHidden()
+    await saveShortcut(app)
+    await expect.poll(() => readFile(file, 'utf8')).toContain('@table')
+  })
+})
+
+test('Selection toolbar is positioned and dismisses on Escape', async () => {
+  await withEditor(async (app, page) => {
+    const file = test.info().outputPath('selection.md')
+    await writeFile(file, 'select these words')
+    await app.evaluate(({ BrowserWindow, ipcMain }, path) => {
+      ipcMain.emit('app-open-file-by-id', BrowserWindow.getAllWindows()[0].id, path)
+    }, file)
+    const editor = page.locator('.editor-component')
+    await expect(editor).toContainText('select these words')
+    await editor.getByText('select these words', { exact: true }).last().dblclick({ position: { x: 12, y: 8 } })
+    const box = page.locator('.ag-format-picker-container')
+    await expect(box).toHaveAttribute('data-placement', /^(top|bottom)$/)
+    await expect(box).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press('Escape')
+    await expect(box).toBeHidden()
+  })
+})
+
+test('Image selector positions its input near the right edge in RTL mode', async () => {
+  await withEditor(async (app, page) => {
+    const file = test.info().outputPath('image.md')
+    await writeFile(file, '![photo]()\n\ntext')
+    await app.evaluate(({ BrowserWindow, ipcMain }, path) => {
+      const win = BrowserWindow.getAllWindows()[0]
+      win.webContents.send('mt::user-preference', { textDirection: 'rtl' })
+      ipcMain.emit('app-open-file-by-id', win.id, path)
+    }, file)
+    const editor = page.locator('.editor-component')
+    await expect(editor).toHaveCSS('direction', 'rtl')
+    await editor.locator('.ag-empty-image').click({ timeout: 5000 })
+    const box = page.locator('.ag-image-selector-wrapper')
+    await expect(box).toHaveAttribute('data-placement', /^(top|bottom)$/)
+    await expect(box.locator('input.src')).toBeFocused()
+    await expect(box).toBeInViewport({ ratio: 1 })
+    await page.mouse.click(8, 60)
+    await expect(box).toBeHidden()
+  })
+})

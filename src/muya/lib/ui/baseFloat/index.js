@@ -1,16 +1,11 @@
-import Popper from 'popper.js/dist/esm/popper'
-import resizeDetector from 'element-resize-detector'
+import { positionFloat } from './position'
 import { noop } from '../../utils'
 import { EVENT_KEYS } from '../../config'
 import './index.css'
 
 const defaultOptions = () => ({
   placement: 'bottom-start',
-  modifiers: {
-    offset: {
-      offset: '0, 12'
-    }
-  },
+  offset: 12,
   showArrow: true
 })
 
@@ -22,9 +17,8 @@ class BaseFloat {
     this.status = false
     this.floatBox = null
     this.container = null
-    this.popper = null
+    this.stopPositioning = noop
     this.lastScrollTop = null
-    this.resizeDetector = null
     this.cb = noop
     this.init()
   }
@@ -40,32 +34,13 @@ class BaseFloat {
 
     if (showArrow) {
       const arrow = document.createElement('div')
-      arrow.setAttribute('x-arrow', '')
       arrow.classList.add('ag-popper-arrow')
       floatBox.appendChild(arrow)
     }
 
     floatBox.appendChild(container)
+    floatBox.hidden = true
     document.body.appendChild(floatBox)
-    this.resizeDetector = resizeDetector({
-      strategy: 'scroll'
-    })
-
-    // use polyfill
-    this.resizeDetector.listenTo(container, ele => {
-      const { offsetWidth, offsetHeight } = ele
-      Object.assign(floatBox.style, { width: `${offsetWidth}px`, height: `${offsetHeight}px` })
-      this.popper && this.popper.update()
-    })
-
-    // const ro = new ResizeObserver(entries => {
-    //   for (const entry of entries) {
-    //     const { offsetWidth, offsetHeight } = entry.target
-    //     Object.assign(floatBox.style, { width: `${offsetWidth + 2}px`, height: `${offsetHeight + 2}px` })
-    //     this.popper && this.popper.update()
-    //   }
-    // })
-    // ro.observe(container)
     this.floatBox = floatBox
     this.container = container
   }
@@ -79,11 +54,6 @@ class BaseFloat {
       }
     }
     const scrollHandler = event => {
-      if (typeof this.lastScrollTop !== 'number') {
-        this.lastScrollTop = event.target.scrollTop
-        return
-      }
-      // only when scoll distance great than 50px, then hide the float box.
       if (this.status && Math.abs(event.target.scrollTop - this.lastScrollTop) > 50) {
         this.hide()
       }
@@ -102,9 +72,9 @@ class BaseFloat {
     const { eventCenter } = this.muya
     if (!this.status) return
     this.status = false
-    if (this.popper && this.popper.destroy) {
-      this.popper.destroy()
-    }
+    this.stopPositioning()
+    this.stopPositioning = noop
+    this.floatBox.hidden = true
     this.cb = noop
     eventCenter.dispatch('muya-float', this, false)
     this.lastScrollTop = null
@@ -113,26 +83,18 @@ class BaseFloat {
   show (reference, cb = noop) {
     const { floatBox } = this
     const { eventCenter } = this.muya
-    const { placement, modifiers } = this.options
-    if (this.popper && this.popper.destroy) {
-      this.popper.destroy()
-    }
+    if (!floatBox.isConnected) return
+    this.stopPositioning()
     this.cb = cb
-    this.popper = new Popper(reference, floatBox, {
-      placement,
-      modifiers
-    })
+    floatBox.hidden = false
+    this.lastScrollTop = this.muya.container.scrollTop
+    this.stopPositioning = positionFloat(reference, this.muya.container, floatBox, this.options)
     this.status = true
     eventCenter.dispatch('muya-float', this, true)
   }
 
   destroy () {
-    if (this.popper && this.popper.destroy) {
-      this.popper.destroy()
-    }
-    if (this.resizeDetector && this.container) {
-      this.resizeDetector.uninstall(this.container)
-    }
+    this.hide()
     this.floatBox.remove()
   }
 }

@@ -6,11 +6,7 @@ import './index.css'
 
 const defaultOptions = {
   placement: 'top',
-  modifiers: {
-    offset: {
-      offset: '0, 10'
-    }
-  },
+  offset: 10,
   showArrow: false
 }
 

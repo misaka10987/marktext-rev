@@ -26,11 +26,7 @@ const getFootnoteText = block => {
 
 const defaultOptions = {
   placement: 'bottom',
-  modifiers: {
-    offset: {
-      offset: '0, 5'
-    }
-  },
+  offset: 5,
   showArrow: false
 }
 

@@ -278,7 +278,9 @@ class Keyboard {
       }
 
       const block = contentState.getBlock(anchor.key)
+      // Escape dismisses the toolbar on keydown without clearing the selection.
       if (
+        event.key !== EVENT_KEYS.Escape &&
         anchor.key === focus.key &&
         anchor.offset !== focus.offset &&
         block.functionType !== 'codeContent' &&
