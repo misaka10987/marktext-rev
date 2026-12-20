@@ -65,6 +65,7 @@
     "fontmanager-redux": "^1.1.0",
     "fs-extra": "^11.4.1",
     "fuzzaldrin": "^2.1.0",
+    "gemoji": "8.1.0",
     "github-markdown-css": "^5.9.0",
     "html-tags": "^5.1.0",
     "iconv-lite": "^0.7.3",

@@ -207,3 +207,20 @@ test('Source mode scrolls long documents and accepts composition after theme and
     await expect(page.locator('li.active.unsaved')).toHaveCount(0)
   })
 })
+
+test('Emoji preview resolves old and new aliases without rewriting the source', async () => {
+  const file = test.info().outputPath('emoji.md')
+  const markdown = ':thumbsup: :melting_face: :unknown_muya_name:'
+  await writeFile(file, markdown)
+  await withEditor(async (app, page) => {
+    await app.evaluate(({ BrowserWindow, ipcMain }, path) => {
+      ipcMain.emit('app-open-file-by-id', BrowserWindow.getAllWindows()[0].id, path)
+    }, file)
+    const preview = page.locator('.editor-component')
+    await expect(preview.locator('[data-emoji="👍"]')).toHaveText('thumbsup')
+    await expect(preview.locator('[data-emoji="🫠"]')).toHaveText('melting_face')
+    await expect(preview.locator('[data-emoji]')).toHaveCount(2)
+    await toggleSource(app)
+    await expect(page.locator('.source-code')).toContainText(markdown)
+  })
+})
