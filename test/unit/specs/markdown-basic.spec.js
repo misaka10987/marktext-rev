@@ -34,6 +34,9 @@ const verifyMarkdown = (markdown, options) => {
 }
 
 describe('Muya parser', () => {
+  it('preserves emoji aliases, unknown names and literal Unicode in Markdown', () => {
+    verifyMarkdown(':thumbsup: :+1: :melting_face: :not_a_real_name: 👩‍💻\n', defaultOptions)
+  })
   it('Basic Text Formatting', () => {
     verifyMarkdown(templates.BasicTextFormattingTemplate(), defaultOptions)
   })
