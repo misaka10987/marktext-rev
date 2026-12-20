@@ -14,6 +14,8 @@ const shortcut = (app, keyCode, modifiers = ['control']) =>
 
 const saveShortcut = app => shortcut(app, 'S', [process.platform === 'darwin' ? 'meta' : 'control'])
 
+const toggleSource = app => process.platform === 'darwin' ? shortcut(app, 'S', ['meta', 'alt']) : shortcut(app, 'E')
+
 const withEditor = async run => {
   const { app, page } = await launchElectron()
   try {
@@ -93,20 +95,20 @@ test('Source mode and preview preserve changes in both directions', async () => 
     await preview.click()
     await page.keyboard.press('End')
     await page.keyboard.insertText(' change')
-    const toggle = () => process.platform === 'darwin' ? shortcut(app, 'S', ['meta', 'alt']) : shortcut(app, 'E')
-    await toggle()
-    const source = page.locator('.source-code .CodeMirror-code')
+    await toggleSource(app)
+    const source = page.locator('.source-code')
     await expect(source).toContainText('preview change')
-    await source.locator('.CodeMirror-line').first().click()
+    await source.getByText('preview change').first().click()
     await page.keyboard.press('End')
     await page.keyboard.insertText(' from source')
     await expect(source).toContainText('from source')
-    const changed = await source.locator('.CodeMirror-line').first().innerText()
-    await toggle()
+    await toggleSource(app)
     await expect(source).toHaveCount(0)
-    await expect(preview).toContainText(changed)
+    await expect(preview).toContainText('from source')
+    await expect(preview).toContainText('change')
     await saveShortcut(app)
-    await expect.poll(() => readFile(file, 'utf8')).toContain(changed)
+    await expect.poll(() => readFile(file, 'utf8')).toContain('from source')
+    expect(await readFile(file, 'utf8')).toContain('change')
   })
 })
 
@@ -129,5 +131,74 @@ test('Word count stays inside the editor when the sidebar collapses', async () =
       const bounds = await sidebar.boundingBox()
       expect((await counter.boundingBox()).x).toBeGreaterThanOrEqual(bounds.x + bounds.width)
     }
+  })
+})
+
+test('Source edits survive a fast tab switch without leaking undo across files', async () => {
+  await withEditor(async (app, page) => {
+    for (const name of ['alpha', 'beta']) {
+      const file = test.info().outputPath(name + '.md')
+      await writeFile(file, name)
+      await app.evaluate(({ BrowserWindow, ipcMain }, path) => {
+        ipcMain.emit('app-open-file-by-id', BrowserWindow.getAllWindows()[0].id, path)
+      }, file)
+      await expect(page.locator('[contenteditable=true]').first()).toContainText(name)
+    }
+    await toggleSource(app)
+    const source = page.locator('.source-code')
+    await expect(source).toContainText('beta')
+    await source.getByText('beta').first().click()
+    await page.keyboard.press('End')
+    await page.keyboard.insertText(' 中文')
+    await expect(page.locator('li.active.unsaved')).toHaveCount(1, { timeout: 800 })
+    await shortcut(app, '1')
+    await expect(source).toContainText('alpha')
+    await page.keyboard.press('ControlOrMeta+z')
+    await expect(source).toContainText('alpha')
+    await expect(source).not.toContainText('beta')
+    await shortcut(app, '2')
+    await expect(source).toContainText('beta 中文')
+    await saveShortcut(app)
+    await expect.poll(() => readFile(test.info().outputPath('beta.md'), 'utf8')).toContain('beta 中文')
+    expect(await readFile(test.info().outputPath('alpha.md'), 'utf8')).toBe('alpha')
+  })
+})
+
+test('Source mode scrolls long documents and accepts composition after theme and direction changes', async () => {
+  await withEditor(async (app, page) => {
+    const file = test.info().outputPath('long.md')
+    await writeFile(file, 'first\n' + 'line\n'.repeat(2000) + 'last')
+    await app.evaluate(({ BrowserWindow, ipcMain }, path) => {
+      ipcMain.emit('app-open-file-by-id', BrowserWindow.getAllWindows()[0].id, path)
+    }, file)
+    await expect(page.locator('[contenteditable=true]').first()).toContainText('last')
+    await toggleSource(app)
+    const content = page.locator('.source-code [contenteditable=true]')
+    await expect(content).toBeVisible()
+    await content.focus()
+    await page.keyboard.press(process.platform === 'darwin' ? 'Meta+ArrowUp' : 'Control+Home')
+    await expect(content).toContainText('first')
+    await expect(content).not.toContainText('last')
+    await page.keyboard.press(process.platform === 'darwin' ? 'Meta+ArrowDown' : 'Control+End')
+    await expect(content).toContainText('last')
+    await expect(content).not.toContainText('first')
+    for (const [theme, textDirection] of [['dark', 'rtl'], ['light', 'ltr']]) {
+      await app.evaluate(({ BrowserWindow }, settings) => {
+        BrowserWindow.getAllWindows()[0].webContents.send('mt::user-preference', settings)
+      }, { theme, textDirection })
+      await expect(content).toHaveCSS('direction', textDirection)
+      const color = await content.evaluate(el => getComputedStyle(el).color)
+      await expect(content).toHaveCSS('caret-color', color)
+      await expect(page.locator('.editor-with-tabs')).toHaveCSS('background-color',
+        theme === 'dark' ? 'rgb(40, 40, 40)' : 'rgb(255, 255, 255)')
+    }
+    const session = await page.context().newCDPSession(page)
+    await session.send('Input.imeSetComposition', { text: 'zhong', selectionStart: 5, selectionEnd: 5 })
+    await session.send('Input.insertText', { text: '中' })
+    await session.detach()
+    await expect(content).toContainText('last中')
+    await saveShortcut(app)
+    await expect.poll(() => readFile(file, 'utf8')).toContain('last中')
+    await expect(page.locator('li.active.unsaved')).toHaveCount(0)
   })
 })

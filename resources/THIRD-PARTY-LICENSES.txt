@@ -14,403 +14,422 @@ This file contains all third-party packages that are bundled and shipped with Ma
 5. @babel/types (MIT)
 6. @braintree/sanitize-url (MIT)
 7. @chevrotain/types (Apache-2.0)
-8. @electron-internal/extract-zip (MIT)
-9. @electron/get (MIT)
-10. @electron/remote (MIT)
-11. @hfelix/electron-localshortcut (MIT)
-12. @hfelix/electron-spellchecker (MIT)
-13. @hfelix/spellchecker (MIT)
-14. @iconify/types (MIT)
-15. @iconify/utils (MIT)
-16. @marktext/file-icons (MIT)
-17. @mermaid-js/parser (MIT)
-18. @mixmark-io/domino ((BSD-2-Clause AND MIT))
-19. @octokit/auth-token (MIT)
-20. @octokit/core (MIT)
-21. @octokit/endpoint (MIT)
-22. @octokit/graphql (MIT)
-23. @octokit/openapi-types (MIT)
-24. @octokit/plugin-paginate-rest (MIT)
-25. @octokit/plugin-request-log (MIT)
-26. @octokit/plugin-rest-endpoint-methods (MIT)
-27. @octokit/request-error (MIT)
-28. @octokit/request (MIT)
-29. @octokit/rest (MIT)
-30. @octokit/types (MIT)
-31. @types/d3-array (MIT)
-32. @types/d3-axis (MIT)
-33. @types/d3-brush (MIT)
-34. @types/d3-chord (MIT)
-35. @types/d3-color (MIT)
-36. @types/d3-contour (MIT)
-37. @types/d3-delaunay (MIT)
-38. @types/d3-dispatch (MIT)
-39. @types/d3-drag (MIT)
-40. @types/d3-dsv (MIT)
-41. @types/d3-ease (MIT)
-42. @types/d3-fetch (MIT)
-43. @types/d3-force (MIT)
-44. @types/d3-format (MIT)
-45. @types/d3-geo (MIT)
-46. @types/d3-hierarchy (MIT)
-47. @types/d3-interpolate (MIT)
-48. @types/d3-path (MIT)
-49. @types/d3-polygon (MIT)
-50. @types/d3-quadtree (MIT)
-51. @types/d3-random (MIT)
-52. @types/d3-scale-chromatic (MIT)
-53. @types/d3-scale (MIT)
-54. @types/d3-selection (MIT)
-55. @types/d3-shape (MIT)
-56. @types/d3-time-format (MIT)
-57. @types/d3-time (MIT)
-58. @types/d3-timer (MIT)
-59. @types/d3-transition (MIT)
-60. @types/d3-zoom (MIT)
-61. @types/d3 (MIT)
-62. @types/estree (MIT)
-63. @types/geojson (MIT)
-64. @types/node (MIT)
-65. @types/trusted-types (MIT)
-66. @upsetjs/venn.js (MIT)
-67. @vscode/ripgrep-linux-x64 (MIT)
-68. @vscode/ripgrep (MIT)
-69. @vue/compiler-sfc (MIT*)
-70. @xmldom/xmldom (MIT)
-71. agent-base (MIT)
-72. ajv-formats (MIT)
-73. ajv (MIT)
-74. animation-frame-polyfill (MIT)
-75. ansi-regex (MIT)
-76. ansi-styles (MIT)
-77. aproba (ISC)
-78. are-we-there-yet (ISC)
-79. arg (MIT)
-80. array-from (MIT)
-81. async-validator (MIT)
-82. asynckit (MIT)
-83. at-least-node (ISC)
-84. atoa (MIT)
-85. atomically (MIT)
-86. axios (MIT)
-87. babel-runtime (MIT)
-88. balanced-match (MIT)
-89. base64-js (MIT)
-90. batch-processor (MIT)
-91. bcp47 (MIT)
-92. before-after-hook (Apache-2.0)
-93. bindings (MIT)
-94. bl (MIT)
-95. brace-expansion (MIT)
-96. browser-split (MIT)
-97. buffer-from (MIT)
-98. buffer (MIT)
-99. call-bind-apply-helpers (MIT)
-100. ced ((ISC AND Apache-2.0))
-101. chokidar (MIT)
-102. chownr (ISC)
-103. cld (Apache)
-104. cliui (ISC)
-105. code-point-at (MIT)
-106. codemirror (MIT)
-107. combined-stream (MIT)
-108. command-exists (MIT)
-109. commander (MIT)
-110. concat-map (MIT)
-111. conf (MIT)
-112. console-control-strings (ISC)
-113. content-type (MIT)
-114. contra (MIT)
-115. core-js (MIT)
-116. core-util-is (MIT)
-117. cose-base (MIT)
-118. create-point-cb (MIT)
-119. crossvent (MIT)
-120. csstype (MIT)
-121. custom-event (MIT)
-122. cytoscape-cose-bilkent (MIT)
-123. cytoscape-fcose (MIT)
-124. cytoscape (MIT)
-125. d3-array (BSD-3-Clause)
-126. d3-axis (ISC)
-127. d3-brush (ISC)
-128. d3-chord (ISC)
-129. d3-color (ISC)
-130. d3-contour (ISC)
-131. d3-delaunay (ISC)
-132. d3-dispatch (ISC)
-133. d3-drag (ISC)
-134. d3-dsv (ISC)
-135. d3-ease (BSD-3-Clause)
-136. d3-fetch (ISC)
-137. d3-force (ISC)
-138. d3-format (ISC)
-139. d3-geo-projection (ISC)
-140. d3-geo (ISC)
-141. d3-hierarchy (ISC)
-142. d3-interpolate (ISC)
-143. d3-path (BSD-3-Clause)
-144. d3-polygon (ISC)
-145. d3-quadtree (ISC)
-146. d3-random (ISC)
-147. d3-sankey (BSD-3-Clause)
-148. d3-scale-chromatic (ISC)
-149. d3-scale (ISC)
-150. d3-selection (ISC)
-151. d3-shape (BSD-3-Clause)
-152. d3-time-format (ISC)
-153. d3-time (ISC)
-154. d3-timer (ISC)
-155. d3-transition (ISC)
-156. d3-zoom (ISC)
-157. d3 (ISC)
-158. dagre-d3-es (MIT)
-159. dayjs (MIT)
-160. debounce-fn (MIT)
-161. debug (MIT)
-162. decompress-response (MIT)
-163. deep-extend (MIT)
-164. deepmerge (MIT)
-165. delaunator (ISC)
-166. delayed-stream (MIT)
-167. delegates (MIT)
-168. detect-libc (Apache-2.0)
-169. dom-autoscroller (MIT)
-170. dom-mousemove-dispatcher (MIT)
-171. dom-plane (MIT)
-172. dom-set (WTFPL)
-173. dompurify ((MPL-2.0 OR Apache-2.0))
-174. dot-prop (MIT)
-175. dragula (MIT)
-176. dunder-proto (MIT)
-177. electron-log (MIT)
-178. electron-store (MIT)
-179. electron-window-state (MIT)
-180. electron (MIT)
-181. element-resize-detector (MIT)
-182. element-ui (MIT)
-183. emoji-regex (MIT)
-184. end-of-stream (MIT)
-185. env-paths (MIT)
-186. es-define-property (MIT)
-187. es-errors (MIT)
-188. es-object-atoms (MIT)
-189. es-set-tostringtag (MIT)
-190. es-toolkit (MIT)
-191. escalade (MIT)
-192. eve-raphael (Apache*)
-193. event-kit (MIT)
-194. expand-template ((MIT OR WTFPL))
-195. fast-deep-equal (MIT)
-196. fast-json-patch (MIT)
-197. fast-uri (BSD-3-Clause)
-198. fastdom (MIT)
-199. file-uri-to-path (MIT)
-200. flowchart.js (MIT)
-201. follow-redirects (MIT)
-202. fontmanager-redux (MIT)
-203. form-data (MIT)
-204. fs-constants (MIT)
-205. fs-extra (MIT)
-206. fs.realpath (ISC)
-207. function-bind (MIT)
-208. fuzzaldrin (MIT)
-209. gauge (ISC)
-210. get-caller-file (ISC)
-211. get-east-asian-width (MIT)
-212. get-intrinsic (MIT)
-213. get-proto (MIT)
-214. github-from-package (MIT)
-215. github-markdown-css (MIT)
-216. glob (ISC)
-217. gopd (MIT)
-218. graceful-fs (ISC)
-219. hachure-fill (MIT)
-220. has-symbols (MIT)
-221. has-tostringtag (MIT)
-222. has-unicode (ISC)
-223. hasown (MIT)
-224. html-tags (MIT)
-225. https-proxy-agent (MIT)
-226. iconv-lite (MIT)
-227. ieee754 (BSD-3-Clause)
-228. import-meta-resolve (MIT)
-229. inflight (ISC)
-230. inherits (ISC)
-231. ini (ISC)
-232. internmap (ISC)
-233. is-array (MIT)
-234. is-fullwidth-code-point (MIT)
-235. is-safe-filename (MIT)
-236. isarray (MIT)
-237. iselement (MIT)
-238. iso-639-1 (MIT)
-239. joplin-turndown-plugin-gfm (MIT)
-240. json-schema-traverse (MIT)
-241. json-schema-typed (BSD-2-Clause)
-242. json-stringify-pretty-compact (MIT)
-243. json-with-bigint (MIT)
-244. jsonfile (MIT)
-245. katex (MIT)
-246. keyboard-layout (MIT)
-247. keytar (MIT)
-248. khroma (MIT*)
-249. layout-base (MIT)
-250. lodash-es (MIT)
-251. lodash.escape (MIT)
-252. lodash.forown (MIT)
-253. lodash.kebabcase (MIT)
-254. lodash.remove (MIT)
-255. lodash.uniq (MIT)
-256. lru-cache (ISC)
-257. marked (MIT)
-258. math-intrinsics (MIT)
-259. mermaid (MIT)
-260. mime-db (MIT)
-261. mime-types (MIT)
-262. mimic-function (MIT)
-263. mimic-response (MIT)
-264. minimatch (ISC)
-265. minimist (MIT)
-266. mkdirp-classic (MIT)
-267. mkdirp (MIT)
-268. ms (MIT)
-269. nan (MIT)
-270. nanoid (MIT)
-271. napi-build-utils (MIT)
-272. native-keymap (MIT)
-273. node-abi (MIT)
-274. node-addon-api (MIT)
-275. normalize-wheel (BSD-3-Clause)
-276. npmlog (ISC)
-277. number-is-nan (MIT)
-278. object-assign (MIT)
-279. once (ISC)
-280. openapi-fetch (MIT)
-281. openapi-typescript-helpers (MIT)
-282. p-throttle (MIT)
-283. package-manager-detector (MIT)
-284. parse-sel (MIT)
-285. path-data-parser (MIT)
-286. path-is-absolute (MIT)
-287. picocolors (ISC)
-288. plist (MIT)
-289. points-on-curve (MIT)
-290. points-on-path (MIT)
-291. popper.js (MIT)
-292. postcss (MIT)
-293. prebuild-install (MIT)
-294. prettier (MIT)
-295. prismjs (MIT)
-296. process-nextick-args (MIT)
-297. progress (MIT)
-298. pump (MIT)
-299. punycode (MIT)
-300. raphael (MIT)
-301. rc ((BSD-2-Clause OR MIT OR Apache-2.0))
-302. readable-stream (MIT)
-303. readdirp (MIT)
-304. regenerator-runtime (MIT)
-305. require-from-string (MIT)
-306. resize-observer-polyfill (MIT)
-307. robust-predicates (Unlicense)
-308. roughjs (MIT)
-309. rw (BSD-3-Clause)
-310. safe-buffer (MIT)
-311. safer-buffer (MIT)
-312. semver (ISC)
-313. set-blocking (ISC)
-314. signal-exit (ISC)
-315. simple-concat (MIT)
-316. simple-get (MIT)
-317. snabbdom-to-html (MIT)
-318. snabbdom (MIT)
-319. source-map-js (BSD-3-Clause)
-320. source-map-support (MIT)
-321. source-map (BSD-3-Clause)
-322. strictdom (MIT)
-323. string-width (MIT)
-324. string_decoder (MIT)
-325. strip-ansi (MIT)
-326. strip-json-comments (MIT)
-327. stubborn-fs (MIT)
-328. stubborn-utils (MIT)
-329. stylis (MIT)
-330. sumchecker (Apache-2.0)
-331. tagged-tag (MIT)
-332. tar-fs (MIT)
-333. tar-stream (MIT)
-334. throttle-debounce (MIT)
-335. ticky (MIT)
-336. tinyexec (MIT)
-337. topojson-client (ISC)
-338. ts-dedent (MIT)
-339. tslib (0BSD)
-340. tunnel-agent (Apache-2.0)
-341. turndown (MIT)
-342. type-fest ((MIT OR CC0-1.0))
-343. type-func (MIT)
-344. uint8array-extras (MIT)
-345. underscore (MIT)
-346. undici-types (MIT)
-347. undici (MIT)
-348. universal-user-agent (ISC)
-349. universalify (MIT)
-350. unsplash-js (MIT)
-351. uri-js (BSD-2-Clause)
-352. util-deprecate (MIT)
-353. uuid (MIT)
-354. vega-canvas (BSD-3-Clause)
-355. vega-crossfilter (BSD-3-Clause)
-356. vega-dataflow (BSD-3-Clause)
-357. vega-embed (BSD-3-Clause)
-358. vega-encode (BSD-3-Clause)
-359. vega-event-selector (BSD-3-Clause)
-360. vega-expression (BSD-3-Clause)
-361. vega-force (BSD-3-Clause)
-362. vega-format (BSD-3-Clause)
-363. vega-functions (BSD-3-Clause)
-364. vega-geo (BSD-3-Clause)
-365. vega-hierarchy (BSD-3-Clause)
-366. vega-interpreter (BSD-3-Clause)
-367. vega-label (BSD-3-Clause)
-368. vega-lite (BSD-3-Clause)
-369. vega-loader (BSD-3-Clause)
-370. vega-parser (BSD-3-Clause)
-371. vega-projection (BSD-3-Clause)
-372. vega-regression (BSD-3-Clause)
-373. vega-runtime (BSD-3-Clause)
-374. vega-scale (BSD-3-Clause)
-375. vega-scenegraph (BSD-3-Clause)
-376. vega-schema-url-parser (BSD-3-Clause)
-377. vega-selections (BSD-3-Clause)
-378. vega-statistics (BSD-3-Clause)
-379. vega-themes (BSD-3-Clause)
-380. vega-time (BSD-3-Clause)
-381. vega-tooltip (BSD-3-Clause)
-382. vega-transforms (BSD-3-Clause)
-383. vega-typings (BSD-3-Clause)
-384. vega-util (BSD-3-Clause)
-385. vega-view-transforms (BSD-3-Clause)
-386. vega-view (BSD-3-Clause)
-387. vega-voronoi (BSD-3-Clause)
-388. vega-wordcloud (BSD-3-Clause)
-389. vega (BSD-3-Clause)
-390. vue-electron (ISC)
-391. vue-router (MIT)
-392. vue (MIT)
-393. vuex (MIT)
-394. webfontloader (Apache-2.0)
-395. when-exit (MIT)
-396. wide-align (ISC)
-397. wrap-ansi (MIT)
-398. wrappy (ISC)
-399. xmlbuilder (MIT)
-400. y18n (ISC)
-401. yallist (ISC)
-402. yargs-parser (ISC)
-403. yargs (MIT)
-404. hunspell (LGPL 2.1)
+8. @codemirror/autocomplete (MIT)
+9. @codemirror/commands (MIT)
+10. @codemirror/lang-css (MIT)
+11. @codemirror/lang-html (MIT)
+12. @codemirror/lang-javascript (MIT)
+13. @codemirror/lang-markdown (MIT)
+14. @codemirror/language (MIT)
+15. @codemirror/lint (MIT)
+16. @codemirror/state (MIT)
+17. @codemirror/streamparser (MIT)
+18. @codemirror/view (MIT)
+19. @electron-internal/extract-zip (MIT)
+20. @electron/get (MIT)
+21. @electron/remote (MIT)
+22. @hfelix/electron-localshortcut (MIT)
+23. @hfelix/electron-spellchecker (MIT)
+24. @hfelix/spellchecker (MIT)
+25. @iconify/types (MIT)
+26. @iconify/utils (MIT)
+27. @lezer/common (MIT)
+28. @lezer/css (MIT)
+29. @lezer/highlight (MIT)
+30. @lezer/html (MIT)
+31. @lezer/javascript (MIT)
+32. @lezer/lr (MIT)
+33. @lezer/markdown (MIT)
+34. @marijn/find-cluster-break (MIT)
+35. @marktext/file-icons (MIT)
+36. @mermaid-js/parser (MIT)
+37. @mixmark-io/domino ((BSD-2-Clause AND MIT))
+38. @octokit/auth-token (MIT)
+39. @octokit/core (MIT)
+40. @octokit/endpoint (MIT)
+41. @octokit/graphql (MIT)
+42. @octokit/openapi-types (MIT)
+43. @octokit/plugin-paginate-rest (MIT)
+44. @octokit/plugin-request-log (MIT)
+45. @octokit/plugin-rest-endpoint-methods (MIT)
+46. @octokit/request-error (MIT)
+47. @octokit/request (MIT)
+48. @octokit/rest (MIT)
+49. @octokit/types (MIT)
+50. @types/d3-array (MIT)
+51. @types/d3-axis (MIT)
+52. @types/d3-brush (MIT)
+53. @types/d3-chord (MIT)
+54. @types/d3-color (MIT)
+55. @types/d3-contour (MIT)
+56. @types/d3-delaunay (MIT)
+57. @types/d3-dispatch (MIT)
+58. @types/d3-drag (MIT)
+59. @types/d3-dsv (MIT)
+60. @types/d3-ease (MIT)
+61. @types/d3-fetch (MIT)
+62. @types/d3-force (MIT)
+63. @types/d3-format (MIT)
+64. @types/d3-geo (MIT)
+65. @types/d3-hierarchy (MIT)
+66. @types/d3-interpolate (MIT)
+67. @types/d3-path (MIT)
+68. @types/d3-polygon (MIT)
+69. @types/d3-quadtree (MIT)
+70. @types/d3-random (MIT)
+71. @types/d3-scale-chromatic (MIT)
+72. @types/d3-scale (MIT)
+73. @types/d3-selection (MIT)
+74. @types/d3-shape (MIT)
+75. @types/d3-time-format (MIT)
+76. @types/d3-time (MIT)
+77. @types/d3-timer (MIT)
+78. @types/d3-transition (MIT)
+79. @types/d3-zoom (MIT)
+80. @types/d3 (MIT)
+81. @types/estree (MIT)
+82. @types/geojson (MIT)
+83. @types/node (MIT)
+84. @types/trusted-types (MIT)
+85. @upsetjs/venn.js (MIT)
+86. @vscode/ripgrep-linux-x64 (MIT)
+87. @vscode/ripgrep (MIT)
+88. @vue/compiler-sfc (MIT*)
+89. agent-base (MIT)
+90. ajv-formats (MIT)
+91. ajv (MIT)
+92. animation-frame-polyfill (MIT)
+93. ansi-regex (MIT)
+94. ansi-styles (MIT)
+95. aproba (ISC)
+96. are-we-there-yet (ISC)
+97. arg (MIT)
+98. array-from (MIT)
+99. async-validator (MIT)
+100. asynckit (MIT)
+101. at-least-node (ISC)
+102. atoa (MIT)
+103. atomically (MIT)
+104. axios (MIT)
+105. babel-runtime (MIT)
+106. balanced-match (MIT)
+107. base64-js (MIT)
+108. batch-processor (MIT)
+109. bcp47 (MIT)
+110. before-after-hook (Apache-2.0)
+111. bindings (MIT)
+112. bl (MIT)
+113. brace-expansion (MIT)
+114. browser-split (MIT)
+115. buffer-from (MIT)
+116. buffer (MIT)
+117. call-bind-apply-helpers (MIT)
+118. ced ((ISC AND Apache-2.0))
+119. chokidar (MIT)
+120. chownr (ISC)
+121. cld (Apache)
+122. cliui (ISC)
+123. code-point-at (MIT)
+124. combined-stream (MIT)
+125. command-exists (MIT)
+126. commander (MIT)
+127. concat-map (MIT)
+128. conf (MIT)
+129. console-control-strings (ISC)
+130. content-type (MIT)
+131. contra (MIT)
+132. core-js (MIT)
+133. core-util-is (MIT)
+134. cose-base (MIT)
+135. create-point-cb (MIT)
+136. crelt (MIT)
+137. crossvent (MIT)
+138. csstype (MIT)
+139. custom-event (MIT)
+140. cytoscape-cose-bilkent (MIT)
+141. cytoscape-fcose (MIT)
+142. cytoscape (MIT)
+143. d3-array (BSD-3-Clause)
+144. d3-axis (ISC)
+145. d3-brush (ISC)
+146. d3-chord (ISC)
+147. d3-color (ISC)
+148. d3-contour (ISC)
+149. d3-delaunay (ISC)
+150. d3-dispatch (ISC)
+151. d3-drag (ISC)
+152. d3-dsv (ISC)
+153. d3-ease (BSD-3-Clause)
+154. d3-fetch (ISC)
+155. d3-force (ISC)
+156. d3-format (ISC)
+157. d3-geo-projection (ISC)
+158. d3-geo (ISC)
+159. d3-hierarchy (ISC)
+160. d3-interpolate (ISC)
+161. d3-path (BSD-3-Clause)
+162. d3-polygon (ISC)
+163. d3-quadtree (ISC)
+164. d3-random (ISC)
+165. d3-sankey (BSD-3-Clause)
+166. d3-scale-chromatic (ISC)
+167. d3-scale (ISC)
+168. d3-selection (ISC)
+169. d3-shape (BSD-3-Clause)
+170. d3-time-format (ISC)
+171. d3-time (ISC)
+172. d3-timer (ISC)
+173. d3-transition (ISC)
+174. d3-zoom (ISC)
+175. d3 (ISC)
+176. dagre-d3-es (MIT)
+177. dayjs (MIT)
+178. debounce-fn (MIT)
+179. debug (MIT)
+180. decompress-response (MIT)
+181. deep-extend (MIT)
+182. deepmerge (MIT)
+183. delaunator (ISC)
+184. delayed-stream (MIT)
+185. delegates (MIT)
+186. detect-libc (Apache-2.0)
+187. dom-autoscroller (MIT)
+188. dom-mousemove-dispatcher (MIT)
+189. dom-plane (MIT)
+190. dom-set (WTFPL)
+191. dompurify ((MPL-2.0 OR Apache-2.0))
+192. dot-prop (MIT)
+193. dragula (MIT)
+194. dunder-proto (MIT)
+195. electron-log (MIT)
+196. electron-store (MIT)
+197. electron-window-state (MIT)
+198. electron (MIT)
+199. element-resize-detector (MIT)
+200. element-ui (MIT)
+201. emoji-regex (MIT)
+202. end-of-stream (MIT)
+203. env-paths (MIT)
+204. es-define-property (MIT)
+205. es-errors (MIT)
+206. es-object-atoms (MIT)
+207. es-set-tostringtag (MIT)
+208. es-toolkit (MIT)
+209. escalade (MIT)
+210. eve-raphael (Apache*)
+211. event-kit (MIT)
+212. expand-template ((MIT OR WTFPL))
+213. fast-deep-equal (MIT)
+214. fast-json-patch (MIT)
+215. fast-uri (BSD-3-Clause)
+216. fastdom (MIT)
+217. fflate (MIT)
+218. file-uri-to-path (MIT)
+219. flowchart.js (MIT)
+220. follow-redirects (MIT)
+221. fontmanager-redux (MIT)
+222. form-data (MIT)
+223. fs-constants (MIT)
+224. fs-extra (MIT)
+225. fs.realpath (ISC)
+226. function-bind (MIT)
+227. fuzzaldrin (MIT)
+228. gauge (ISC)
+229. get-caller-file (ISC)
+230. get-east-asian-width (MIT)
+231. get-intrinsic (MIT)
+232. get-proto (MIT)
+233. github-from-package (MIT)
+234. github-markdown-css (MIT)
+235. glob (ISC)
+236. gopd (MIT)
+237. graceful-fs (ISC)
+238. hachure-fill (MIT)
+239. has-symbols (MIT)
+240. has-tostringtag (MIT)
+241. has-unicode (ISC)
+242. hasown (MIT)
+243. html-tags (MIT)
+244. https-proxy-agent (MIT)
+245. iconv-lite (MIT)
+246. ieee754 (BSD-3-Clause)
+247. import-meta-resolve (MIT)
+248. inflight (ISC)
+249. inherits (ISC)
+250. ini (ISC)
+251. internmap (ISC)
+252. is-array (MIT)
+253. is-fullwidth-code-point (MIT)
+254. is-safe-filename (MIT)
+255. isarray (MIT)
+256. iselement (MIT)
+257. iso-639-1 (MIT)
+258. joplin-turndown-plugin-gfm (MIT)
+259. json-schema-traverse (MIT)
+260. json-schema-typed (BSD-2-Clause)
+261. json-stringify-pretty-compact (MIT)
+262. json-with-bigint (MIT)
+263. jsonfile (MIT)
+264. katex (MIT)
+265. keyboard-layout (MIT)
+266. keytar (MIT)
+267. khroma (MIT*)
+268. layout-base (MIT)
+269. lodash-es (MIT)
+270. lodash.escape (MIT)
+271. lodash.forown (MIT)
+272. lodash.kebabcase (MIT)
+273. lodash.remove (MIT)
+274. lodash.uniq (MIT)
+275. lru-cache (ISC)
+276. marked (MIT)
+277. math-intrinsics (MIT)
+278. mermaid (MIT)
+279. mime-db (MIT)
+280. mime-types (MIT)
+281. mimic-function (MIT)
+282. mimic-response (MIT)
+283. minimatch (ISC)
+284. minimist (MIT)
+285. mkdirp-classic (MIT)
+286. mkdirp (MIT)
+287. ms (MIT)
+288. nan (MIT)
+289. nanoid (MIT)
+290. napi-build-utils (MIT)
+291. native-keymap (MIT)
+292. node-abi (MIT)
+293. node-addon-api (MIT)
+294. normalize-wheel (BSD-3-Clause)
+295. npmlog (ISC)
+296. number-is-nan (MIT)
+297. object-assign (MIT)
+298. once (ISC)
+299. openapi-fetch (MIT)
+300. openapi-typescript-helpers (MIT)
+301. p-throttle (MIT)
+302. package-manager-detector (MIT)
+303. parse-sel (MIT)
+304. path-data-parser (MIT)
+305. path-is-absolute (MIT)
+306. picocolors (ISC)
+307. points-on-curve (MIT)
+308. points-on-path (MIT)
+309. popper.js (MIT)
+310. postcss (MIT)
+311. prebuild-install (MIT)
+312. prettier (MIT)
+313. prismjs (MIT)
+314. process-nextick-args (MIT)
+315. progress (MIT)
+316. pump (MIT)
+317. punycode (MIT)
+318. raphael (MIT)
+319. rc ((BSD-2-Clause OR MIT OR Apache-2.0))
+320. readable-stream (MIT)
+321. readdirp (MIT)
+322. regenerator-runtime (MIT)
+323. require-from-string (MIT)
+324. resize-observer-polyfill (MIT)
+325. robust-predicates (Unlicense)
+326. roughjs (MIT)
+327. rw (BSD-3-Clause)
+328. safe-buffer (MIT)
+329. safer-buffer (MIT)
+330. semver (ISC)
+331. set-blocking (ISC)
+332. signal-exit (ISC)
+333. simple-concat (MIT)
+334. simple-get (MIT)
+335. snabbdom-to-html (MIT)
+336. snabbdom (MIT)
+337. source-map-js (BSD-3-Clause)
+338. source-map-support (MIT)
+339. source-map (BSD-3-Clause)
+340. strictdom (MIT)
+341. string-width (MIT)
+342. string_decoder (MIT)
+343. strip-ansi (MIT)
+344. strip-json-comments (MIT)
+345. stubborn-fs (MIT)
+346. stubborn-utils (MIT)
+347. style-mod (MIT)
+348. stylis (MIT)
+349. sumchecker (Apache-2.0)
+350. tagged-tag (MIT)
+351. tar-fs (MIT)
+352. tar-stream (MIT)
+353. throttle-debounce (MIT)
+354. ticky (MIT)
+355. tinyexec (MIT)
+356. topojson-client (ISC)
+357. ts-dedent (MIT)
+358. tslib (0BSD)
+359. tunnel-agent (Apache-2.0)
+360. turndown (MIT)
+361. type-fest ((MIT OR CC0-1.0))
+362. type-func (MIT)
+363. uint8array-extras (MIT)
+364. underscore (MIT)
+365. undici-types (MIT)
+366. undici (MIT)
+367. universal-user-agent (ISC)
+368. universalify (MIT)
+369. unsplash-js (MIT)
+370. uri-js (BSD-2-Clause)
+371. util-deprecate (MIT)
+372. uuid (MIT)
+373. vega-canvas (BSD-3-Clause)
+374. vega-crossfilter (BSD-3-Clause)
+375. vega-dataflow (BSD-3-Clause)
+376. vega-embed (BSD-3-Clause)
+377. vega-encode (BSD-3-Clause)
+378. vega-event-selector (BSD-3-Clause)
+379. vega-expression (BSD-3-Clause)
+380. vega-force (BSD-3-Clause)
+381. vega-format (BSD-3-Clause)
+382. vega-functions (BSD-3-Clause)
+383. vega-geo (BSD-3-Clause)
+384. vega-hierarchy (BSD-3-Clause)
+385. vega-interpreter (BSD-3-Clause)
+386. vega-label (BSD-3-Clause)
+387. vega-lite (BSD-3-Clause)
+388. vega-loader (BSD-3-Clause)
+389. vega-parser (BSD-3-Clause)
+390. vega-projection (BSD-3-Clause)
+391. vega-regression (BSD-3-Clause)
+392. vega-runtime (BSD-3-Clause)
+393. vega-scale (BSD-3-Clause)
+394. vega-scenegraph (BSD-3-Clause)
+395. vega-schema-url-parser (BSD-3-Clause)
+396. vega-selections (BSD-3-Clause)
+397. vega-statistics (BSD-3-Clause)
+398. vega-themes (BSD-3-Clause)
+399. vega-time (BSD-3-Clause)
+400. vega-tooltip (BSD-3-Clause)
+401. vega-transforms (BSD-3-Clause)
+402. vega-typings (BSD-3-Clause)
+403. vega-util (BSD-3-Clause)
+404. vega-view-transforms (BSD-3-Clause)
+405. vega-view (BSD-3-Clause)
+406. vega-voronoi (BSD-3-Clause)
+407. vega-wordcloud (BSD-3-Clause)
+408. vega (BSD-3-Clause)
+409. vue-electron (ISC)
+410. vue-router (MIT)
+411. vue (MIT)
+412. vuex (MIT)
+413. w3c-keyname (MIT)
+414. webfontloader (Apache-2.0)
+415. when-exit (MIT)
+416. wide-align (ISC)
+417. wrap-ansi (MIT)
+418. wrappy (ISC)
+419. y18n (ISC)
+420. yallist (ISC)
+421. yargs-parser (ISC)
+422. yargs (MIT)
+423. hunspell (LGPL 2.1)
 
 
 -------------------------------------------------
@@ -780,6 +799,292 @@ Apache License
 
 
 
+# @codemirror/autocomplete (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/commands (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/lang-css (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/lang-html (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/lang-javascript (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/lang-markdown (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/language (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/lint (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/state (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/streamparser (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @codemirror/view (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018-2021 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
 # @electron-internal/extract-zip (MIT)
 -------------------------------------------------
 MIT License
@@ -972,6 +1277,214 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+
+# @lezer/common (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @lezer/css (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @lezer/highlight (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @lezer/html (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @lezer/javascript (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @lezer/lr (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @lezer/markdown (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2020 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
+# @marijn/find-cluster-break (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (C) 2024 by Marijn Haverbeke <marijn@haverbeke.berlin>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 
 
 
@@ -2322,19 +2835,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
-
-
-# @xmldom/xmldom (MIT)
--------------------------------------------------
-Copyright 2019 - present Christopher J. Brody and other contributors, as listed in: https://github.com/xmldom/xmldom/graphs/contributors
-Copyright 2012 - 2017 @jindw <jindw@xidea.org> and other contributors, as listed in: https://github.com/jindw/xmldom/graphs/contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 
@@ -3850,32 +4350,6 @@ THE SOFTWARE.
 
 
 
-# codemirror (MIT)
--------------------------------------------------
-MIT License
-
-Copyright (C) 2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-
-
 # combined-stream (MIT)
 -------------------------------------------------
 Copyright (c) 2011 Debuggable Limited <felix@debuggable.com>
@@ -4157,6 +4631,30 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+
+# crelt (MIT)
+-------------------------------------------------
+Copyright (C) 2020 by Marijn Haverbeke <marijn@haverbeke.berlin>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 
 
 
@@ -6751,6 +7249,32 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+
+# fflate (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 
 
@@ -9493,35 +10017,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
 
-# plist (MIT)
--------------------------------------------------
-(The MIT License)
-
-Copyright (c) 2010-2017 Nathan Rajlich <nathan@tootallnate.net>
-
-Permission is hereby granted, free of charge, to any person
-obtaining a copy of this software and associated documentation
-files (the "Software"), to deal in the Software without
-restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
-
-
-
 # points-on-curve (MIT)
 -------------------------------------------------
 MIT License
@@ -10932,6 +11427,30 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+
+
+# style-mod (MIT)
+-------------------------------------------------
+Copyright (C) 2018 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 
 
 
@@ -13354,6 +13873,30 @@ THE SOFTWARE.
 
 
 
+# w3c-keyname (MIT)
+-------------------------------------------------
+Copyright (C) 2016 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+
 # webfontloader (Apache-2.0)
 -------------------------------------------------
 Apache License
@@ -13613,32 +14156,6 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
 
-# xmlbuilder (MIT)
--------------------------------------------------
-The MIT License (MIT)
-
-Copyright (c) 2013 Ozgur Ozcitak
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-
-
 # y18n (ISC)
 -------------------------------------------------
 Copyright (c) 2015, Contributors
@@ -13888,7 +14405,7 @@ Library.
   You may charge a fee for the physical act of transferring a copy,
 and you may at your option offer warranty protection in exchange for a
 fee.
-
+
   2. You may modify your copy or copies of the Library or any portion
 of it, thus forming a work based on the Library, and copy and
 distribute such modifications or work under the terms of Section 1

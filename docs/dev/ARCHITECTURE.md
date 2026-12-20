@@ -23,7 +23,7 @@ MarkText is a realtime preview (WYSIWYG) editor for markdown with various markdo
 
 Muya provides realtime preview and markdown editing via multiple modules based on a block structure. You can imagine it as the editor backend with modules for markdown parsing, data store as block structure, markdown document transformations according CommonMark and GitHub Flavored Markdown specification with some extra specifications, event listeners and an exporter to generate standalone HTML and markdown files but also to generate the WYSIWYG editor. Muya is single threaded as well as MarkText but use asynchronous functions to boost performance.
 
-> NOTE: MarkText's source-code editor is provided by CodeMirror and not well optimized nor feature rich. It's not part of Muya and an editor (renderer process) feature that load the markdown text from Muya (export), operate on it and re-import the text into Muya when switching to preview mode.
+Source mode uses CodeMirror 6. The renderer module `src/renderer/sourceEditor.ts` owns the view and converts document offsets to zero-based line and column positions. Loading a document starts a fresh undo history. The Vue component `sourceCode.vue` synchronizes edits with the active tab and passes Markdown and the adjusted selection back to Muya when returning to preview.
 
 > NOTE: Muya requires a core refactoring to provide better modularization, APIs and plugins. Furthermore, the data structure need improvements for better performance and stability.
 

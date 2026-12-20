@@ -90,21 +90,6 @@ export const addThemeStyle = (theme: string) => {
   if (isDarkTheme) {
     document.body.classList.add('dark')
   }
-
-  // change CodeMirror theme
-  const cm = document.querySelector('.CodeMirror')
-  if (cm) {
-    cm.classList.remove('cm-s-default')
-    cm.classList.remove('cm-s-one-dark')
-    cm.classList.remove('cm-s-railscasts')
-    if (isCmOneDark) {
-      cm.classList.add('cm-s-one-dark')
-    } else if (isCmRailscasts) {
-      cm.classList.add('cm-s-railscasts')
-    } else {
-      cm.classList.add('cm-s-default')
-    }
-  }
 }
 
 export const setEditorWidth = (value: string) => {
@@ -144,7 +129,7 @@ td code,
 th code,
 code,
 code[class*="language-"],
-.CodeMirror,
+.source-code .cm-editor .cm-scroller,
 pre.ag-paragraph {
 font-family: ${codeFontFamily}, ${DEFAULT_CODE_FONT_FAMILY};
 font-size: ${codeFontSize}px;

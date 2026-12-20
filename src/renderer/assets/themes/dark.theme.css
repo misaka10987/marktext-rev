@@ -135,7 +135,7 @@
 /* ------------------------------------ */
 
 :not(pre) > code[class*="language-"],
-pre:not(.CodeMirror-line),
+pre,
 pre[class*="language-"],
 pre.ag-paragraph {
   background: var(--codeBlockBgColor) !important;
