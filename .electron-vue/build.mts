@@ -44,7 +44,6 @@ function resources (): Plugin {
       await fs.copy('src/index.html', out + '/index.html')
       await fs.copy('static', out + '/static')
       await fs.copy('src/muya/themes', out + '/static/themes')
-      await fs.copy('node_modules/codemirror/mode', out + '/codemirror/mode')
     },
     buildStart () {
       this.addWatchFile('src/index.html')
