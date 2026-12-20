@@ -28,295 +28,295 @@ This file contains all third-party packages that are bundled and shipped with Ma
 19. @electron-internal/extract-zip (MIT)
 20. @electron/get (MIT)
 21. @electron/remote (MIT)
-22. @hfelix/electron-localshortcut (MIT)
-23. @hfelix/electron-spellchecker (MIT)
-24. @hfelix/spellchecker (MIT)
-25. @iconify/types (MIT)
-26. @iconify/utils (MIT)
-27. @lezer/common (MIT)
-28. @lezer/css (MIT)
-29. @lezer/highlight (MIT)
-30. @lezer/html (MIT)
-31. @lezer/javascript (MIT)
-32. @lezer/lr (MIT)
-33. @lezer/markdown (MIT)
-34. @marijn/find-cluster-break (MIT)
-35. @marktext/file-icons (MIT)
-36. @mermaid-js/parser (MIT)
-37. @mixmark-io/domino ((BSD-2-Clause AND MIT))
-38. @octokit/auth-token (MIT)
-39. @octokit/core (MIT)
-40. @octokit/endpoint (MIT)
-41. @octokit/graphql (MIT)
-42. @octokit/openapi-types (MIT)
-43. @octokit/plugin-paginate-rest (MIT)
-44. @octokit/plugin-request-log (MIT)
-45. @octokit/plugin-rest-endpoint-methods (MIT)
-46. @octokit/request-error (MIT)
-47. @octokit/request (MIT)
-48. @octokit/rest (MIT)
-49. @octokit/types (MIT)
-50. @types/d3-array (MIT)
-51. @types/d3-axis (MIT)
-52. @types/d3-brush (MIT)
-53. @types/d3-chord (MIT)
-54. @types/d3-color (MIT)
-55. @types/d3-contour (MIT)
-56. @types/d3-delaunay (MIT)
-57. @types/d3-dispatch (MIT)
-58. @types/d3-drag (MIT)
-59. @types/d3-dsv (MIT)
-60. @types/d3-ease (MIT)
-61. @types/d3-fetch (MIT)
-62. @types/d3-force (MIT)
-63. @types/d3-format (MIT)
-64. @types/d3-geo (MIT)
-65. @types/d3-hierarchy (MIT)
-66. @types/d3-interpolate (MIT)
-67. @types/d3-path (MIT)
-68. @types/d3-polygon (MIT)
-69. @types/d3-quadtree (MIT)
-70. @types/d3-random (MIT)
-71. @types/d3-scale-chromatic (MIT)
-72. @types/d3-scale (MIT)
-73. @types/d3-selection (MIT)
-74. @types/d3-shape (MIT)
-75. @types/d3-time-format (MIT)
-76. @types/d3-time (MIT)
-77. @types/d3-timer (MIT)
-78. @types/d3-transition (MIT)
-79. @types/d3-zoom (MIT)
-80. @types/d3 (MIT)
-81. @types/estree (MIT)
-82. @types/geojson (MIT)
-83. @types/node (MIT)
-84. @types/trusted-types (MIT)
-85. @upsetjs/venn.js (MIT)
-86. @vscode/ripgrep-linux-x64 (MIT)
-87. @vscode/ripgrep (MIT)
-88. @vue/compiler-sfc (MIT*)
-89. agent-base (MIT)
-90. ajv-formats (MIT)
-91. ajv (MIT)
-92. animation-frame-polyfill (MIT)
-93. ansi-regex (MIT)
-94. ansi-styles (MIT)
-95. aproba (ISC)
-96. are-we-there-yet (ISC)
-97. arg (MIT)
-98. array-from (MIT)
-99. async-validator (MIT)
-100. asynckit (MIT)
-101. at-least-node (ISC)
-102. atoa (MIT)
-103. atomically (MIT)
-104. axios (MIT)
-105. babel-runtime (MIT)
-106. balanced-match (MIT)
-107. base64-js (MIT)
-108. batch-processor (MIT)
-109. bcp47 (MIT)
-110. before-after-hook (Apache-2.0)
-111. bindings (MIT)
-112. bl (MIT)
-113. brace-expansion (MIT)
-114. browser-split (MIT)
-115. buffer-from (MIT)
-116. buffer (MIT)
-117. call-bind-apply-helpers (MIT)
-118. ced ((ISC AND Apache-2.0))
-119. chokidar (MIT)
-120. chownr (ISC)
-121. cld (Apache)
-122. cliui (ISC)
-123. code-point-at (MIT)
-124. combined-stream (MIT)
-125. command-exists (MIT)
-126. commander (MIT)
-127. concat-map (MIT)
-128. conf (MIT)
-129. console-control-strings (ISC)
-130. content-type (MIT)
-131. contra (MIT)
-132. core-js (MIT)
-133. core-util-is (MIT)
-134. cose-base (MIT)
-135. create-point-cb (MIT)
-136. crelt (MIT)
-137. crossvent (MIT)
-138. csstype (MIT)
-139. custom-event (MIT)
-140. cytoscape-cose-bilkent (MIT)
-141. cytoscape-fcose (MIT)
-142. cytoscape (MIT)
-143. d3-array (BSD-3-Clause)
-144. d3-axis (ISC)
-145. d3-brush (ISC)
-146. d3-chord (ISC)
-147. d3-color (ISC)
-148. d3-contour (ISC)
-149. d3-delaunay (ISC)
-150. d3-dispatch (ISC)
-151. d3-drag (ISC)
-152. d3-dsv (ISC)
-153. d3-ease (BSD-3-Clause)
-154. d3-fetch (ISC)
-155. d3-force (ISC)
-156. d3-format (ISC)
-157. d3-geo-projection (ISC)
-158. d3-geo (ISC)
-159. d3-hierarchy (ISC)
-160. d3-interpolate (ISC)
-161. d3-path (BSD-3-Clause)
-162. d3-polygon (ISC)
-163. d3-quadtree (ISC)
-164. d3-random (ISC)
-165. d3-sankey (BSD-3-Clause)
-166. d3-scale-chromatic (ISC)
-167. d3-scale (ISC)
-168. d3-selection (ISC)
-169. d3-shape (BSD-3-Clause)
-170. d3-time-format (ISC)
-171. d3-time (ISC)
-172. d3-timer (ISC)
-173. d3-transition (ISC)
-174. d3-zoom (ISC)
-175. d3 (ISC)
-176. dagre-d3-es (MIT)
-177. dayjs (MIT)
-178. debounce-fn (MIT)
-179. debug (MIT)
-180. decompress-response (MIT)
-181. deep-extend (MIT)
-182. deepmerge (MIT)
-183. delaunator (ISC)
-184. delayed-stream (MIT)
-185. delegates (MIT)
-186. detect-libc (Apache-2.0)
-187. dom-autoscroller (MIT)
-188. dom-mousemove-dispatcher (MIT)
-189. dom-plane (MIT)
-190. dom-set (WTFPL)
-191. dompurify ((MPL-2.0 OR Apache-2.0))
-192. dot-prop (MIT)
-193. dragula (MIT)
-194. dunder-proto (MIT)
-195. electron-log (MIT)
-196. electron-store (MIT)
-197. electron-window-state (MIT)
-198. electron (MIT)
-199. element-resize-detector (MIT)
-200. element-ui (MIT)
-201. emoji-regex (MIT)
-202. end-of-stream (MIT)
-203. env-paths (MIT)
-204. es-define-property (MIT)
-205. es-errors (MIT)
-206. es-object-atoms (MIT)
-207. es-set-tostringtag (MIT)
-208. es-toolkit (MIT)
-209. escalade (MIT)
-210. eve-raphael (Apache*)
-211. event-kit (MIT)
-212. expand-template ((MIT OR WTFPL))
-213. fast-deep-equal (MIT)
-214. fast-json-patch (MIT)
-215. fast-uri (BSD-3-Clause)
-216. fastdom (MIT)
-217. fflate (MIT)
-218. file-uri-to-path (MIT)
-219. flowchart.js (MIT)
-220. follow-redirects (MIT)
-221. fontmanager-redux (MIT)
-222. form-data (MIT)
-223. fs-constants (MIT)
-224. fs-extra (MIT)
-225. fs.realpath (ISC)
-226. function-bind (MIT)
-227. fuzzaldrin (MIT)
-228. gauge (ISC)
-229. gemoji (MIT)
-230. get-caller-file (ISC)
-231. get-east-asian-width (MIT)
-232. get-intrinsic (MIT)
-233. get-proto (MIT)
-234. github-from-package (MIT)
-235. github-markdown-css (MIT)
-236. glob (ISC)
-237. gopd (MIT)
-238. graceful-fs (ISC)
-239. hachure-fill (MIT)
-240. has-symbols (MIT)
-241. has-tostringtag (MIT)
-242. has-unicode (ISC)
-243. hasown (MIT)
-244. html-tags (MIT)
-245. https-proxy-agent (MIT)
-246. iconv-lite (MIT)
-247. ieee754 (BSD-3-Clause)
-248. import-meta-resolve (MIT)
-249. inflight (ISC)
-250. inherits (ISC)
-251. ini (ISC)
-252. internmap (ISC)
-253. is-array (MIT)
-254. is-fullwidth-code-point (MIT)
-255. is-safe-filename (MIT)
-256. isarray (MIT)
-257. iselement (MIT)
-258. iso-639-1 (MIT)
-259. joplin-turndown-plugin-gfm (MIT)
-260. json-schema-traverse (MIT)
-261. json-schema-typed (BSD-2-Clause)
-262. json-stringify-pretty-compact (MIT)
-263. json-with-bigint (MIT)
-264. jsonfile (MIT)
-265. katex (MIT)
-266. keyboard-layout (MIT)
-267. keytar (MIT)
-268. khroma (MIT*)
-269. layout-base (MIT)
-270. lodash-es (MIT)
-271. lodash.escape (MIT)
-272. lodash.forown (MIT)
-273. lodash.kebabcase (MIT)
-274. lodash.remove (MIT)
-275. lodash.uniq (MIT)
-276. lru-cache (ISC)
-277. marked (MIT)
-278. math-intrinsics (MIT)
-279. mermaid (MIT)
-280. mime-db (MIT)
-281. mime-types (MIT)
-282. mimic-function (MIT)
-283. mimic-response (MIT)
-284. minimatch (ISC)
-285. minimist (MIT)
-286. mkdirp-classic (MIT)
-287. mkdirp (MIT)
-288. ms (MIT)
-289. nan (MIT)
-290. nanoid (MIT)
-291. napi-build-utils (MIT)
-292. native-keymap (MIT)
-293. node-abi (MIT)
-294. node-addon-api (MIT)
-295. normalize-wheel (BSD-3-Clause)
-296. npmlog (ISC)
-297. number-is-nan (MIT)
-298. object-assign (MIT)
-299. once (ISC)
-300. openapi-fetch (MIT)
-301. openapi-typescript-helpers (MIT)
-302. p-throttle (MIT)
-303. package-manager-detector (MIT)
-304. parse-sel (MIT)
-305. path-data-parser (MIT)
-306. path-is-absolute (MIT)
-307. picocolors (ISC)
-308. points-on-curve (MIT)
-309. points-on-path (MIT)
-310. popper.js (MIT)
+22. @floating-ui/core (MIT)
+23. @floating-ui/dom (MIT)
+24. @floating-ui/utils (MIT)
+25. @hfelix/electron-localshortcut (MIT)
+26. @hfelix/electron-spellchecker (MIT)
+27. @hfelix/spellchecker (MIT)
+28. @iconify/types (MIT)
+29. @iconify/utils (MIT)
+30. @lezer/common (MIT)
+31. @lezer/css (MIT)
+32. @lezer/highlight (MIT)
+33. @lezer/html (MIT)
+34. @lezer/javascript (MIT)
+35. @lezer/lr (MIT)
+36. @lezer/markdown (MIT)
+37. @marijn/find-cluster-break (MIT)
+38. @marktext/file-icons (MIT)
+39. @mermaid-js/parser (MIT)
+40. @mixmark-io/domino ((BSD-2-Clause AND MIT))
+41. @octokit/auth-token (MIT)
+42. @octokit/core (MIT)
+43. @octokit/endpoint (MIT)
+44. @octokit/graphql (MIT)
+45. @octokit/openapi-types (MIT)
+46. @octokit/plugin-paginate-rest (MIT)
+47. @octokit/plugin-request-log (MIT)
+48. @octokit/plugin-rest-endpoint-methods (MIT)
+49. @octokit/request-error (MIT)
+50. @octokit/request (MIT)
+51. @octokit/rest (MIT)
+52. @octokit/types (MIT)
+53. @types/d3-array (MIT)
+54. @types/d3-axis (MIT)
+55. @types/d3-brush (MIT)
+56. @types/d3-chord (MIT)
+57. @types/d3-color (MIT)
+58. @types/d3-contour (MIT)
+59. @types/d3-delaunay (MIT)
+60. @types/d3-dispatch (MIT)
+61. @types/d3-drag (MIT)
+62. @types/d3-dsv (MIT)
+63. @types/d3-ease (MIT)
+64. @types/d3-fetch (MIT)
+65. @types/d3-force (MIT)
+66. @types/d3-format (MIT)
+67. @types/d3-geo (MIT)
+68. @types/d3-hierarchy (MIT)
+69. @types/d3-interpolate (MIT)
+70. @types/d3-path (MIT)
+71. @types/d3-polygon (MIT)
+72. @types/d3-quadtree (MIT)
+73. @types/d3-random (MIT)
+74. @types/d3-scale-chromatic (MIT)
+75. @types/d3-scale (MIT)
+76. @types/d3-selection (MIT)
+77. @types/d3-shape (MIT)
+78. @types/d3-time-format (MIT)
+79. @types/d3-time (MIT)
+80. @types/d3-timer (MIT)
+81. @types/d3-transition (MIT)
+82. @types/d3-zoom (MIT)
+83. @types/d3 (MIT)
+84. @types/estree (MIT)
+85. @types/geojson (MIT)
+86. @types/node (MIT)
+87. @types/trusted-types (MIT)
+88. @upsetjs/venn.js (MIT)
+89. @vscode/ripgrep-linux-x64 (MIT)
+90. @vscode/ripgrep (MIT)
+91. @vue/compiler-sfc (MIT*)
+92. agent-base (MIT)
+93. ajv-formats (MIT)
+94. ajv (MIT)
+95. animation-frame-polyfill (MIT)
+96. ansi-regex (MIT)
+97. ansi-styles (MIT)
+98. aproba (ISC)
+99. are-we-there-yet (ISC)
+100. arg (MIT)
+101. array-from (MIT)
+102. async-validator (MIT)
+103. asynckit (MIT)
+104. at-least-node (ISC)
+105. atoa (MIT)
+106. atomically (MIT)
+107. axios (MIT)
+108. babel-runtime (MIT)
+109. balanced-match (MIT)
+110. base64-js (MIT)
+111. bcp47 (MIT)
+112. before-after-hook (Apache-2.0)
+113. bindings (MIT)
+114. bl (MIT)
+115. brace-expansion (MIT)
+116. browser-split (MIT)
+117. buffer-from (MIT)
+118. buffer (MIT)
+119. call-bind-apply-helpers (MIT)
+120. ced ((ISC AND Apache-2.0))
+121. chokidar (MIT)
+122. chownr (ISC)
+123. cld (Apache)
+124. cliui (ISC)
+125. code-point-at (MIT)
+126. combined-stream (MIT)
+127. command-exists (MIT)
+128. commander (MIT)
+129. concat-map (MIT)
+130. conf (MIT)
+131. console-control-strings (ISC)
+132. content-type (MIT)
+133. contra (MIT)
+134. core-js (MIT)
+135. core-util-is (MIT)
+136. cose-base (MIT)
+137. create-point-cb (MIT)
+138. crelt (MIT)
+139. crossvent (MIT)
+140. csstype (MIT)
+141. custom-event (MIT)
+142. cytoscape-cose-bilkent (MIT)
+143. cytoscape-fcose (MIT)
+144. cytoscape (MIT)
+145. d3-array (BSD-3-Clause)
+146. d3-axis (ISC)
+147. d3-brush (ISC)
+148. d3-chord (ISC)
+149. d3-color (ISC)
+150. d3-contour (ISC)
+151. d3-delaunay (ISC)
+152. d3-dispatch (ISC)
+153. d3-drag (ISC)
+154. d3-dsv (ISC)
+155. d3-ease (BSD-3-Clause)
+156. d3-fetch (ISC)
+157. d3-force (ISC)
+158. d3-format (ISC)
+159. d3-geo-projection (ISC)
+160. d3-geo (ISC)
+161. d3-hierarchy (ISC)
+162. d3-interpolate (ISC)
+163. d3-path (BSD-3-Clause)
+164. d3-polygon (ISC)
+165. d3-quadtree (ISC)
+166. d3-random (ISC)
+167. d3-sankey (BSD-3-Clause)
+168. d3-scale-chromatic (ISC)
+169. d3-scale (ISC)
+170. d3-selection (ISC)
+171. d3-shape (BSD-3-Clause)
+172. d3-time-format (ISC)
+173. d3-time (ISC)
+174. d3-timer (ISC)
+175. d3-transition (ISC)
+176. d3-zoom (ISC)
+177. d3 (ISC)
+178. dagre-d3-es (MIT)
+179. dayjs (MIT)
+180. debounce-fn (MIT)
+181. debug (MIT)
+182. decompress-response (MIT)
+183. deep-extend (MIT)
+184. deepmerge (MIT)
+185. delaunator (ISC)
+186. delayed-stream (MIT)
+187. delegates (MIT)
+188. detect-libc (Apache-2.0)
+189. dom-autoscroller (MIT)
+190. dom-mousemove-dispatcher (MIT)
+191. dom-plane (MIT)
+192. dom-set (WTFPL)
+193. dompurify ((MPL-2.0 OR Apache-2.0))
+194. dot-prop (MIT)
+195. dragula (MIT)
+196. dunder-proto (MIT)
+197. electron-log (MIT)
+198. electron-store (MIT)
+199. electron-window-state (MIT)
+200. electron (MIT)
+201. element-ui (MIT)
+202. emoji-regex (MIT)
+203. end-of-stream (MIT)
+204. env-paths (MIT)
+205. es-define-property (MIT)
+206. es-errors (MIT)
+207. es-object-atoms (MIT)
+208. es-set-tostringtag (MIT)
+209. es-toolkit (MIT)
+210. escalade (MIT)
+211. eve-raphael (Apache*)
+212. event-kit (MIT)
+213. expand-template ((MIT OR WTFPL))
+214. fast-deep-equal (MIT)
+215. fast-json-patch (MIT)
+216. fast-uri (BSD-3-Clause)
+217. fastdom (MIT)
+218. fflate (MIT)
+219. file-uri-to-path (MIT)
+220. flowchart.js (MIT)
+221. follow-redirects (MIT)
+222. fontmanager-redux (MIT)
+223. form-data (MIT)
+224. fs-constants (MIT)
+225. fs-extra (MIT)
+226. fs.realpath (ISC)
+227. function-bind (MIT)
+228. fuzzaldrin (MIT)
+229. gauge (ISC)
+230. gemoji (MIT)
+231. get-caller-file (ISC)
+232. get-east-asian-width (MIT)
+233. get-intrinsic (MIT)
+234. get-proto (MIT)
+235. github-from-package (MIT)
+236. github-markdown-css (MIT)
+237. glob (ISC)
+238. gopd (MIT)
+239. graceful-fs (ISC)
+240. hachure-fill (MIT)
+241. has-symbols (MIT)
+242. has-tostringtag (MIT)
+243. has-unicode (ISC)
+244. hasown (MIT)
+245. html-tags (MIT)
+246. https-proxy-agent (MIT)
+247. iconv-lite (MIT)
+248. ieee754 (BSD-3-Clause)
+249. import-meta-resolve (MIT)
+250. inflight (ISC)
+251. inherits (ISC)
+252. ini (ISC)
+253. internmap (ISC)
+254. is-array (MIT)
+255. is-fullwidth-code-point (MIT)
+256. is-safe-filename (MIT)
+257. isarray (MIT)
+258. iselement (MIT)
+259. iso-639-1 (MIT)
+260. joplin-turndown-plugin-gfm (MIT)
+261. json-schema-traverse (MIT)
+262. json-schema-typed (BSD-2-Clause)
+263. json-stringify-pretty-compact (MIT)
+264. json-with-bigint (MIT)
+265. jsonfile (MIT)
+266. katex (MIT)
+267. keyboard-layout (MIT)
+268. keytar (MIT)
+269. khroma (MIT*)
+270. layout-base (MIT)
+271. lodash-es (MIT)
+272. lodash.escape (MIT)
+273. lodash.forown (MIT)
+274. lodash.kebabcase (MIT)
+275. lodash.remove (MIT)
+276. lodash.uniq (MIT)
+277. lru-cache (ISC)
+278. marked (MIT)
+279. math-intrinsics (MIT)
+280. mermaid (MIT)
+281. mime-db (MIT)
+282. mime-types (MIT)
+283. mimic-function (MIT)
+284. mimic-response (MIT)
+285. minimatch (ISC)
+286. minimist (MIT)
+287. mkdirp-classic (MIT)
+288. mkdirp (MIT)
+289. ms (MIT)
+290. nan (MIT)
+291. nanoid (MIT)
+292. napi-build-utils (MIT)
+293. native-keymap (MIT)
+294. node-abi (MIT)
+295. node-addon-api (MIT)
+296. normalize-wheel (BSD-3-Clause)
+297. npmlog (ISC)
+298. number-is-nan (MIT)
+299. object-assign (MIT)
+300. once (ISC)
+301. openapi-fetch (MIT)
+302. openapi-typescript-helpers (MIT)
+303. p-throttle (MIT)
+304. package-manager-detector (MIT)
+305. parse-sel (MIT)
+306. path-data-parser (MIT)
+307. path-is-absolute (MIT)
+308. picocolors (ISC)
+309. points-on-curve (MIT)
+310. points-on-path (MIT)
 311. postcss (MIT)
 312. prebuild-install (MIT)
 313. prettier (MIT)
@@ -1160,6 +1160,81 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+
+# @floating-ui/core (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (c) 2021-present Floating UI contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+
+# @floating-ui/dom (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (c) 2021-present Floating UI contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+
+# @floating-ui/utils (MIT)
+-------------------------------------------------
+MIT License
+
+Copyright (c) 2021-present Floating UI contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 
@@ -3334,32 +3409,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
-
-
-# batch-processor (MIT)
--------------------------------------------------
-The MIT License (MIT)
-
-Copyright (c) 2015 Lucas Wiener
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 
 
@@ -6418,32 +6467,6 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-
-
-# element-resize-detector (MIT)
--------------------------------------------------
-The MIT License (MIT)
-
-Copyright (c) 2016 Lucas Wiener
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 
 
@@ -10094,231 +10117,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-
-
-# popper.js (MIT)
--------------------------------------------------
-<!-- IGNORE THE HTML BLOCK BELOW, THE INTERESTING PART IS AFTER IT -->
-
-<h1 align="center">Popper.js</h1>
-
-<p align="center">
-    <strong>A library used to position poppers in web applications.</strong>
-</p>
-
-<p align="center">
-    <img src="http://badge-size.now.sh/https://unpkg.com/popper.js/dist/popper.min.js?compression=brotli" alt="Stable Release Size"/>
-  <img src="http://badge-size.now.sh/https://unpkg.com/popper.js/dist/popper.min.js?compression=gzip" alt="Stable Release Size"/>
-    <a href="https://codeclimate.com/github/FezVrasta/popper.js/coverage"><img src="https://codeclimate.com/github/FezVrasta/popper.js/badges/coverage.svg" alt="Istanbul Code Coverage"/></a>
-    <a href="https://www.npmjs.com/browse/depended/popper.js"><img src="https://badgen.net/npm/dependents/popper.js" alt="Dependents packages" /></a>
-    <a href="https://spectrum.chat/popper-js" target="_blank"><img src="https://img.shields.io/badge/chat-on_spectrum-6833F9.svg?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBpZD0iTGl2ZWxsb18xIiBkYXRhLW5hbWU9IkxpdmVsbG8gMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAgOCI%2BPGRlZnM%2BPHN0eWxlPi5jbHMtMXtmaWxsOiNmZmY7fTwvc3R5bGU%2BPC9kZWZzPjx0aXRsZT5zcGVjdHJ1bTwvdGl0bGU%2BPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNSwwQy40MiwwLDAsLjYzLDAsMy4zNGMwLDEuODQuMTksMi43MiwxLjc0LDMuMWgwVjcuNThhLjQ0LjQ0LDAsMCwwLC42OC4zNUw0LjM1LDYuNjlINWM0LjU4LDAsNS0uNjMsNS0zLjM1UzkuNTgsMCw1LDBaTTIuODMsNC4xOGEuNjMuNjMsMCwxLDEsLjY1LS42M0EuNjQuNjQsMCwwLDEsMi44Myw0LjE4Wk01LDQuMThhLjYzLjYzLDAsMSwxLC42NS0uNjNBLjY0LjY0LDAsMCwxLDUsNC4xOFptMi4xNywwYS42My42MywwLDEsMSwuNjUtLjYzQS42NC42NCwwLDAsMSw3LjE3LDQuMThaIi8%2BPC9zdmc%2B" alt="Get support or discuss"/></a>
-    <br />
-    <a href="https://travis-ci.org/FezVrasta/popper.js/branches" target="_blank"><img src="https://travis-ci.org/FezVrasta/popper.js.svg?branch=master" alt="Build Status"/></a>
-    <a href="https://saucelabs.com/u/popperjs" target="_blank"><img src="https://badges.herokuapp.com/browsers?labels=none&googlechrome=latest&firefox=latest&microsoftedge=latest&iexplore=11,10&safari=latest" alt="SauceLabs Reports"/></a>
-</p>
-
-<img src="https://raw.githubusercontent.com/FezVrasta/popper.js/master/popperjs.png" align="right" width=250 />
-
-<!-- 🚨 HEY! HERE BEGINS THE INTERESTING STUFF 🚨 -->
-
-## Wut? Poppers?
-
-A popper is an element on the screen which "pops out" from the natural flow of your application.
-Common examples of poppers are tooltips, popovers and drop-downs.
-
-
-## So, yet another tooltip library?
-
-Well, basically, **no**.
-Popper.js is a **positioning engine**, its purpose is to calculate the position of an element
-to make it possible to position it near a given reference element.
-
-The engine is completely modular and most of its features are implemented as **modifiers**
-(similar to middlewares or plugins).
-The whole code base is written in ES2015 and its features are automatically tested on real browsers thanks to [SauceLabs](https://saucelabs.com/) and [TravisCI](https://travis-ci.org/).
-
-Popper.js has zero dependencies. No jQuery, no LoDash, nothing.
-It's used by big companies like [Twitter in Bootstrap v4](https://getbootstrap.com/), [Microsoft in WebClipper](https://github.com/OneNoteDev/WebClipper) and [Atlassian in AtlasKit](https://aui-cdn.atlassian.com/atlaskit/registry/).
-
-### Popper.js
-
-This is the engine, the library that computes and, optionally, applies the styles to
-the poppers.
-
-Some of the key points are:
-
-- Position elements keeping them in their original DOM context (doesn't mess with your DOM!);
-- Allows to export the computed informations to integrate with React and other view libraries;
-- Supports Shadow DOM elements;
-- Completely customizable thanks to the modifiers based structure;
-
-Visit our [project page](https://fezvrasta.github.io/popper.js) to see a lot of examples of what you can do with Popper.js!
-
-Find [the documentation here](/docs/_includes/popper-documentation.md).
-
-
-### Tooltip.js
-
-Since lots of users just need a simple way to integrate powerful tooltips in their projects,
-we created **Tooltip.js**.
-It's a small library that makes it easy to automatically create tooltips using as engine Popper.js.
-Its API is almost identical to the famous tooltip system of Bootstrap, in this way it will be
-easy to integrate it in your projects.
-The tooltips generated by Tooltip.js are accessible thanks to the `aria` tags.
-
-Find [the documentation here](/docs/_includes/tooltip-documentation.md).
-
-
-## Installation
-Popper.js is available on the following package managers and CDNs:
-
-| Source |                                                                                  |
-|:-------|:---------------------------------------------------------------------------------|
-| npm    | `npm install popper.js --save`                                                   |
-| yarn   | `yarn add popper.js`                                                             |
-| NuGet  | `PM> Install-Package popper.js`                                                  |
-| Bower  | `bower install popper.js --save`                     |
-| unpkg  | [`https://unpkg.com/popper.js`](https://unpkg.com/popper.js)                     |
-| cdnjs  | [`https://cdnjs.com/libraries/popper.js`](https://cdnjs.com/libraries/popper.js) |
-
-Tooltip.js as well:
-
-| Source |                                                                                  |
-|:-------|:---------------------------------------------------------------------------------|
-| npm    | `npm install tooltip.js --save`                                                  |
-| yarn   | `yarn add tooltip.js`                                                            |
-| Bower* | `bower install tooltip.js=https://unpkg.com/tooltip.js --save`                   |
-| unpkg  | [`https://unpkg.com/tooltip.js`](https://unpkg.com/tooltip.js)                   |
-| cdnjs  | [`https://cdnjs.com/libraries/popper.js`](https://cdnjs.com/libraries/popper.js) |
-
-\*: Bower isn't officially supported, it can be used to install Tooltip.js only trough the unpkg.com CDN. This method has the limitation of not being able to define a specific version of the library. Bower and Popper.js suggests to use npm or Yarn for your projects.
-For more info, [read the related issue](https://github.com/FezVrasta/popper.js/issues/390).
-
-### Dist targets
-
-Popper.js is currently shipped with 3 targets in mind: UMD, ESM and ESNext.
-
-- UMD - Universal Module Definition: AMD, RequireJS and globals;
-- ESM - ES Modules: For webpack/Rollup or browser supporting the spec;
-- ESNext: Available in `dist/`, can be used with webpack and `babel-preset-env`;
-
-Make sure to use the right one for your needs. If you want to import it with a `<script>` tag, use UMD.
-
-## Usage
-
-Given an existing popper DOM node, ask Popper.js to position it near its button
-
-```js
-var reference = document.querySelector('.my-button');
-var popper = document.querySelector('.my-popper');
-var anotherPopper = new Popper(
-    reference,
-    popper,
-    {
-        // popper options here
-    }
-);
-```
-
-### Callbacks
-
-Popper.js supports two kinds of callbacks, the `onCreate` callback is called after
-the popper has been initialized. The `onUpdate` one is called on any subsequent update.
-
-```js
-const reference = document.querySelector('.my-button');
-const popper = document.querySelector('.my-popper');
-new Popper(reference, popper, {
-    onCreate: (data) => {
-        // data is an object containing all the informations computed
-        // by Popper.js and used to style the popper and its arrow
-        // The complete description is available in Popper.js documentation
-    },
-    onUpdate: (data) => {
-        // same as `onCreate` but called on subsequent updates
-    }
-});
-```
-
-### Writing your own modifiers
-
-Popper.js is based on a "plugin-like" architecture, most of its features are fully encapsulated "modifiers".
-A modifier is a function that is called each time Popper.js needs to compute the position of the popper. For this reason, modifiers should be very performant to avoid bottlenecks.
-
-To learn how to create a modifier, [read the modifiers documentation](docs/_includes/popper-documentation.md#modifiers--object)
-
-
-### React, Vue.js, Angular, AngularJS, Ember.js (etc...) integration
-
-Integrating 3rd party libraries in React or other libraries can be a pain because
-they usually alter the DOM and drive the libraries crazy.
-Popper.js limits all its DOM modifications inside the `applyStyle` modifier,
-you can simply disable it and manually apply the popper coordinates using
-your library of choice.
-
-For a comprehensive list of libraries that let you use Popper.js into existing
-frameworks, visit the [MENTIONS](/MENTIONS.md) page.
-
-Alternatively, you may even override your own `applyStyles` with your custom one and
-integrate Popper.js by yourself!
-
-```js
-function applyReactStyle(data) {
-    // export data in your framework and use its content to apply the style to your popper
-};
-
-const reference = document.querySelector('.my-button');
-const popper = document.querySelector('.my-popper');
-new Popper(reference, popper, {
-    modifiers: {
-        applyStyle: { enabled: false },
-        applyReactStyle: {
-            enabled: true,
-            fn: applyReactStyle,
-            order: 800,
-        },
-    },
-});
-
-```
-
-### Migration from Popper.js v0
-
-Since the API changed, we prepared some migration instructions to make it easy to upgrade to
-Popper.js v1.
-
-https://github.com/FezVrasta/popper.js/issues/62
-
-Feel free to comment inside the issue if you have any questions.
-
-### Performances
-
-Popper.js is very performant. It usually takes 0.5ms to compute a popper's position (on an iMac with 3.5G GHz Intel Core i5).
-This means that it will not cause any [jank](https://www.chromium.org/developers/how-tos/trace-event-profiling-tool/anatomy-of-jank), leading to a smooth user experience.
-
-## Notes
-
-### Libraries using Popper.js
-
-The aim of Popper.js is to provide a stable and powerful positioning engine ready to
-be used in 3rd party libraries.
-
-Visit the [MENTIONS](/MENTIONS.md) page for an updated list of projects.
-
-
-### Credits
-I want to thank some friends and projects for the work they did:
-
-- [@AndreaScn](https://github.com/AndreaScn) for his work on the GitHub Page and the manual testing he did during the development;
-- [@vampolo](https://github.com/vampolo) for the original idea and for the name of the library;
-- [Sysdig](https://github.com/Draios) for all the awesome things I learned during these years that made it possible for me to write this library;
-- [Tether.js](http://github.hubspot.com/tether/) for having inspired me in writing a positioning library ready for the real world;
-- [The Contributors](https://github.com/FezVrasta/popper.js/graphs/contributors) for their much appreciated Pull Requests and bug reports;
-- **you** for the star you'll give to this project and for being so awesome to give this project a try 🙂
-
-### Copyright and license
-Code and documentation copyright 2016 **Federico Zivolo**. Code released under the [MIT license](LICENSE.md). Docs released under Creative Commons.
 
 
 

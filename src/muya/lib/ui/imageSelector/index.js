@@ -22,12 +22,8 @@ class ImageSelector extends BaseFloat {
     const name = 'ag-image-selector'
     const { unsplashAccessKey } = options
     options = Object.assign(options, {
-      placement: 'bottom-center',
-      modifiers: {
-        offset: {
-          offset: '0, 0'
-        }
-      },
+      placement: 'bottom',
+      offset: 0,
       showArrow: false
     })
     super(muya, name, options)

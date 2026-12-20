@@ -1,6 +1,6 @@
 .ag-list-picker {
   width: 140px;
-  max-height: 156px;
+  max-height: min(156px, var(--ag-float-height, 156px));
   padding: 8px 0;
   overflow-y: auto;
   box-sizing: border-box;

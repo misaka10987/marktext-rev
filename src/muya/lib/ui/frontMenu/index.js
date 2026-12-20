@@ -10,11 +10,7 @@ const PADDING = 10
 
 const defaultOptions = {
   placement: 'bottom',
-  modifiers: {
-    offset: {
-      offset: '0, 10'
-    }
-  },
+  offset: 10,
   showArrow: false
 }
 

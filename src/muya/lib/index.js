@@ -31,12 +31,12 @@ class Muya {
     this.container = getContainer(container, this.options)
     this.eventCenter = new EventCenter()
     this.tooltip = new ToolTip(this)
-    // UI plugins
-    if (Muya.plugins.length) {
-      for (const { plugin: Plugin, options: opts } of Muya.plugins) {
-        this[Plugin.pluginName] = new Plugin(this, opts)
-      }
-    }
+    // Keep the instances owned by this editor, even if plugins are registered later.
+    this.pluginInstances = Muya.plugins.map(({ plugin: Plugin, options: opts }) => {
+      const instance = new Plugin(this, opts)
+      this[Plugin.pluginName] = instance
+      return instance
+    })
 
     this.contentState = new ContentState(this, this.options)
     this.clipboard = new Clipboard(this)
@@ -435,11 +435,8 @@ class Muya {
 
   destroy () {
     this.contentState.clear()
-    this.quickInsert.destroy()
-    this.codePicker.destroy()
-    this.tablePicker.destroy()
-    this.emojiPicker.destroy()
-    this.imagePathPicker.destroy()
+    for (const plugin of this.pluginInstances) plugin.destroy?.()
+    this.pluginInstances.length = 0
     this.eventCenter.detachAllDomEvents()
   }
 }
