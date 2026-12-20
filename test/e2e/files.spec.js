@@ -44,6 +44,9 @@ test('Open a Markdown file and save edits through the File menu', async () => {
     await page.keyboard.press('End')
     await page.keyboard.insertText(' updated')
     await expect(editor).toContainText('updated')
+    // The DOM updates before Muya commits the edit to the active document.
+    const tab = page.locator('.tabs-container li.active')
+    await expect(tab).toHaveClass(/unsaved/)
     await app.evaluate(({ BrowserWindow, Menu }) => {
       const win = BrowserWindow.getAllWindows()[0]
       const file = Menu.getApplicationMenu().items.find(item => item.label.replace('&', '') === 'File')
@@ -51,6 +54,8 @@ test('Open a Markdown file and save edits through the File menu', async () => {
       save.click(save, win)
     })
     await expect.poll(() => readFile(pathname, 'utf8')).toContain('updated')
+    // Wait for the save acknowledgement before quitting, avoiding a native prompt.
+    await expect(tab).not.toHaveClass(/unsaved/)
   })
 })
 
