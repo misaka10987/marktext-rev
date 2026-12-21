@@ -310,7 +310,8 @@ test('Image selector positions its input near the right edge in RTL mode', async
 
 test('Table row and column menus hide list markers', async () => {
   const pathname = test.info().outputPath('table.md')
-  await writeFile(pathname, '| A | B |\n| --- | --- |\n| one | two |\n')
+  // Match Muya’s minimum column width so normalization cannot trigger a save prompt on exit.
+  await writeFile(pathname, '| Foo | Bar |\n| --- | --- |\n| one | two |\n')
   await withEditor(async (app, page) => {
     await app.evaluate(({ BrowserWindow, ipcMain }, file) => {
       ipcMain.emit('app-open-file-by-id', BrowserWindow.getAllWindows()[0].id, file)
