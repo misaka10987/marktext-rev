@@ -1,5 +1,5 @@
-import { PARAGRAPH_TYPES, PREVIEW_DOMPURIFY_CONFIG, HAS_TEXT_BLOCK_REG, IMAGE_EXT_REG, URL_REG } from '../config'
-import { sanitize, getUniqueId, getImageInfo as getImageSrc, getPageTitle } from '../utils'
+import { PARAGRAPH_TYPES, PREVIEW_DOMPURIFY_CONFIG, HAS_TEXT_BLOCK_REG, IMAGE_EXT_REG } from '../config'
+import { sanitize, getUniqueId, getImageInfo as getImageSrc } from '../utils'
 import { getImageInfo } from '../utils/getImageInfo'
 
 const LIST_REG = /ul|ol/
@@ -63,7 +63,7 @@ const pasteCtrl = ContentState => {
     return type
   }
 
-  ContentState.prototype.standardizeHTML = async function (rawHtml) {
+  ContentState.prototype.standardizeHTML = function (rawHtml) {
     // Only extract the `body.innerHTML` when the `html` is a full HTML Document.
     if (/<body>[\s\S]*<\/body>/.test(rawHtml)) {
       const match = /<body>([\s\S]*)<\/body>/.exec(rawHtml)
@@ -104,20 +104,13 @@ const pasteCtrl = ContentState => {
       }
     }
 
-    // Prevent it parse into a link if copy a url.
+    // Browsers may wrap a bare URL in an anchor on copy.
     const links = Array.from(tempWrapper.querySelectorAll('a'))
     for (const link of links) {
       const href = link.getAttribute('href')
       const text = link.textContent
-      if (URL_REG.test(href) && href === text) {
-        const title = await getPageTitle(href)
-        if (title) {
-          link.innerHTML = sanitize(title, PREVIEW_DOMPURIFY_CONFIG, true)
-        } else {
-          const span = document.createElement('span')
-          span.innerHTML = text
-          link.replaceWith(span)
-        }
+      if (href === text && /^https?:\/\//i.test(href)) {
+        link.replaceWith(text)
       }
     }
     return tempWrapper.innerHTML
@@ -265,14 +258,9 @@ const pasteCtrl = ContentState => {
     const text = rawText || event.clipboardData.getData('text/plain')
     let html = rawHtml || event.clipboardData.getData('text/html')
 
-    // Support pasted URLs from Firefox.
-    if (URL_REG.test(text) && !/\s/.test(text) && !html) {
-      html = `<a href="${text}">${text}</a>`
-    }
-
     // Remove crap from HTML such as meta data and styles and sanitize HTML,
     // but `text` may still contain dangerous HTML.
-    html = await this.standardizeHTML(html)
+    html = this.standardizeHTML(html)
 
     let copyType = this.checkCopyType(html, text)
     const { start, end } = this.cursor
