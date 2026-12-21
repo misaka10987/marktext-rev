@@ -11,7 +11,7 @@
     <compound>
       <template #head>
         <bool description="Prefer relative assets folder"
-          more="https://github.com/marktext/marktext/blob/develop/docs/IMAGES.md"
+          more="https://github.com/misaka10987/marktext-rev/blob/main/docs/src/content/docs/guides/images.md"
           :bool="imagePreferRelativeDirectory"
           :onChange="value => onSelectChange('imagePreferRelativeDirectory', value)"></bool>
       </template>

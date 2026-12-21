@@ -100,7 +100,7 @@ export default defineComponent({
 
   methods: {
     openKeybindingWiki () {
-      shell.openExternal('https://github.com/marktext/marktext/blob/master/docs/KEYBINDINGS.md')
+      shell.openExternal('https://github.com/misaka10987/marktext-rev/blob/main/docs/src/content/docs/keybindings/customize.md')
     },
     saveKeybindings () {
       if (this.keybindingConfigurator && this.keybindingList.length > 0) {

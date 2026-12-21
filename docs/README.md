@@ -1,49 +1,28 @@
-# Starlight Starter Kit: Basics
+# MarkText documentation
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Browse the user guides below or open the [developer notes](../note/README.md). These guides cover the original MarkText editor. Some features and platform requirements may differ in this fork.
 
-```
-bun create astro@latest -- --template starlight
-```
+## User guides
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- [Basics](src/content/docs/guides/basics.md), [editing](src/content/docs/guides/editing.md), [Markdown syntax](src/content/docs/guides/markdown-syntax.md), and [spelling](src/content/docs/guides/spelling.md)
+- [Images](src/content/docs/guides/images.md) and [image uploaders](src/content/docs/guides/image-uploader.md)
+- [Export](src/content/docs/guides/export.md) and [export themes](src/content/docs/reference/export-themes.md)
+- [Linux installation](src/content/docs/guides/linux.md), [portable mode](src/content/docs/guides/portable.md), and [FAQ](src/content/docs/guides/faq.md)
+- [Preferences](src/content/docs/reference/preferences.md), [themes](src/content/docs/reference/themes.md), and [key bindings](src/content/docs/keybindings/)
+- [Application data](src/content/docs/reference/application-data-directory.md), [command line](src/content/docs/reference/cli.md), and [environment variables](src/content/docs/reference/environment.md)
+- [Translated project introductions](src/content/docs/translations/)
 
-## 🚀 Project Structure
+## Preview the Starlight site
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+From the repository root, fetch image assets and install workspace dependencies.
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```sh
+git lfs pull
+bun install --frozen-lockfile
+cd docs
+bun run dev --background
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+Run `bun run astro dev stop` to stop the server. Run `bun run build` from this directory to generate the site and search index in `dist/`.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Pages live in [src/content/docs](src/content/docs/). Use site paths such as `/guides/basics/` for page links and `/media/` for files in [public/media](public/media/). The sidebar order is configured in [astro.config.ts](astro.config.ts).

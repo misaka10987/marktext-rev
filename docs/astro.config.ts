@@ -1,31 +1,34 @@
-// @ts-check
 import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 
-// https://astro.build/config
 export default defineConfig({
   integrations: [
     starlight({
-      title: 'My Docs',
+      title: 'MarkText',
+      favicon: '/media/logo-small.png',
       social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: 'https://github.com/withastro/starlight',
-        },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/misaka10987/marktext-rev' },
       ],
       sidebar: [
+        { label: 'Overview', slug: '' },
         {
           label: 'Guides',
           items: [
-            // Each item here is one entry in the navigation menu.
-            { label: 'Example Guide', slug: 'guides/example' },
+            'guides/basics',
+            'guides/editing',
+            'guides/markdown-syntax',
+            'guides/spelling',
+            'guides/images',
+            'guides/image-uploader',
+            'guides/export',
+            'guides/linux',
+            'guides/portable',
+            'guides/faq',
           ],
         },
-        {
-          label: 'Reference',
-          items: [{ autogenerate: { directory: 'reference' } }],
-        },
+        { label: 'Key bindings', items: [{ autogenerate: { directory: 'keybindings' } }] },
+        { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
+        { label: 'Translated introductions', collapsed: true, items: [{ autogenerate: { directory: 'translations' } }] },
       ],
     }),
   ],

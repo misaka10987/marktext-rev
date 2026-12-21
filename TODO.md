@@ -123,7 +123,7 @@
 
 # Muya 开源组件复用
 
-本章独立于 TypeScript 迁移。保留所见即所得编辑和 Markdown 文件格式。按维护收益逐项决定是否替换，详见[调研报告](docs/dev/MUYA-ECOSYSTEM.md)。
+本章独立于 TypeScript 迁移。保留所见即所得编辑和 Markdown 文件格式。按维护收益逐项决定是否替换，详见[调研报告](note/MUYA-ECOSYSTEM.md)。
 
 - [x] Emoji 数据改用 gemoji，建立别名索引。对照旧表，验证选择器、预览、HTML 导出和源码保留。
 - [x] 浮层使用 Floating UI 和原生 ResizeObserver，移除 Popper 1 和 element-resize-detector。检查选区定位、箭头、滚动关闭、RTL 和销毁清理。
