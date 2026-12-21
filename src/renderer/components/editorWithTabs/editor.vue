@@ -81,24 +81,12 @@ import log from 'electron-log/node'
 import { mapState } from '@/store/mapState'
 // import ViewImage from 'view-image'
 import { isChildOfDirectory } from 'common/filesystem/paths'
-import type { ContentChange, SelectionChange, ImagePathEntry } from '@/store/editor'
-import type { Events, SearchOptions } from '@/bus'
-import Muya from 'muya/lib'
-import TablePicker from 'muya/lib/ui/tablePicker'
-import QuickInsert from 'muya/lib/ui/quickInsert'
-import CodePicker from 'muya/lib/ui/codePicker'
-import EmojiPicker from 'muya/lib/ui/emojiPicker'
-import ImagePathPicker from 'muya/lib/ui/imagePicker'
-import ImageSelector from 'muya/lib/ui/imageSelector'
-import ImageToolbar from 'muya/lib/ui/imageToolbar'
-import Transformer from 'muya/lib/ui/transformer'
-import FormatPicker from 'muya/lib/ui/formatPicker'
-import LinkTools from 'muya/lib/ui/linkTools'
-import FootnoteTool from 'muya/lib/ui/footnoteTool'
-import TableBarTools from 'muya/lib/ui/tableTools'
-import FrontMenu from 'muya/lib/ui/frontMenu'
+import type { ContentChange, PreviewEditor, EditorSettings, SearchOptions, ImagePathEntry } from '@/editor/contracts'
+import { createPreviewEditor } from '@/editor'
+import type { Events } from '@/bus'
 import Search from '../search/index.vue'
-import bus from '@/bus'
+import bus, { subscribe } from '@/bus'
+import { bindEditorCommands } from '@/editor/commands'
 import { DEFAULT_EDITOR_FONT_FAMILY } from '@/config'
 import { showContextMenu } from '@/contextMenu/editor'
 import notice from '@/services/notification'
@@ -110,7 +98,6 @@ import { guessClipboardFilePath } from '@/util/clipboard'
 import { getCssForOptions, getHtmlToc } from '@/util/pdf'
 import { addCommonStyle, setEditorWidth } from '@/util/theme'
 
-import 'muya/themes/default.css'
 // import 'view-image/lib/imgViewer.css'
 import CloseIcon from '@/assets/icons/close.svg'
 
@@ -133,37 +120,43 @@ export default defineComponent({
 
   computed: {
     ...mapState({
+      editorSettings: (state): EditorSettings => ({
+        focus: state.preferences.focus,
+        theme: state.preferences.theme,
+        fontSize: state.preferences.fontSize,
+        lineHeight: state.preferences.lineHeight,
+        tabSize: state.preferences.tabSize,
+        listIndentation: state.preferences.listIndentation,
+        preferLooseListItem: state.preferences.preferLooseListItem,
+        autoPairBracket: state.preferences.autoPairBracket,
+        autoPairMarkdownSyntax: state.preferences.autoPairMarkdownSyntax,
+        autoPairQuote: state.preferences.autoPairQuote,
+        trimUnnecessaryCodeBlockEmptyLines: state.preferences.trimUnnecessaryCodeBlockEmptyLines,
+        bulletListMarker: state.preferences.bulletListMarker,
+        orderListDelimiter: state.preferences.orderListDelimiter,
+        codeBlockLineNumbers: state.preferences.codeBlockLineNumbers,
+        frontmatterType: state.preferences.frontmatterType,
+        superSubScript: state.preferences.superSubScript,
+        footnote: state.preferences.footnote,
+        isHtmlEnabled: state.preferences.isHtmlEnabled,
+        isGitlabCompatibilityEnabled: state.preferences.isGitlabCompatibilityEnabled,
+        hideQuickInsertHint: state.preferences.hideQuickInsertHint,
+        hideLinkPopup: state.preferences.hideLinkPopup,
+        autoCheck: state.preferences.autoCheck,
+        sequenceTheme: state.preferences.sequenceTheme,
+        spellcheckerEnabled: state.preferences.spellcheckerEnabled
+      }),
       preferences: state => state.preferences,
-      preferLooseListItem: state => state.preferences.preferLooseListItem,
-      autoPairBracket: state => state.preferences.autoPairBracket,
-      autoPairMarkdownSyntax: state => state.preferences.autoPairMarkdownSyntax,
-      autoPairQuote: state => state.preferences.autoPairQuote,
-      bulletListMarker: state => state.preferences.bulletListMarker,
-      orderListDelimiter: state => state.preferences.orderListDelimiter,
-      tabSize: state => state.preferences.tabSize,
-      listIndentation: state => state.preferences.listIndentation,
-      frontmatterType: state => state.preferences.frontmatterType,
-      superSubScript: state => state.preferences.superSubScript,
-      footnote: state => state.preferences.footnote,
-      isHtmlEnabled: state => state.preferences.isHtmlEnabled,
-      isGitlabCompatibilityEnabled: state => state.preferences.isGitlabCompatibilityEnabled,
       lineHeight: state => state.preferences.lineHeight,
       fontSize: state => state.preferences.fontSize,
       codeFontSize: state => state.preferences.codeFontSize,
       codeFontFamily: state => state.preferences.codeFontFamily,
-      codeBlockLineNumbers: state => state.preferences.codeBlockLineNumbers,
-      trimUnnecessaryCodeBlockEmptyLines: state => state.preferences.trimUnnecessaryCodeBlockEmptyLines,
       editorFontFamily: state => state.preferences.editorFontFamily,
-      hideQuickInsertHint: state => state.preferences.hideQuickInsertHint,
-      hideLinkPopup: state => state.preferences.hideLinkPopup,
-      autoCheck: state => state.preferences.autoCheck,
       editorLineWidth: state => state.preferences.editorLineWidth,
       imageInsertAction: state => state.preferences.imageInsertAction,
       imagePreferRelativeDirectory: state => state.preferences.imagePreferRelativeDirectory,
       imageRelativeDirectoryName: state => state.preferences.imageRelativeDirectoryName,
       imageFolderPath: state => state.preferences.imageFolderPath,
-      theme: state => state.preferences.theme,
-      sequenceTheme: state => state.preferences.sequenceTheme,
       hideScrollbar: state => state.preferences.hideScrollbar,
       spellcheckerEnabled: state => state.preferences.spellcheckerEnabled,
       spellcheckerIsHunspell: state => state.preferences.spellcheckerIsHunspell,
@@ -190,8 +183,8 @@ export default defineComponent({
       spellchecker: null as SpellChecker | null,
       imageViewer: null as { destroy: () => void } | null,
       spellcheckerIgnorChanges: false,
-      selectionChange: null as SelectionChange | null,
-      editor: null as Muya | null,
+      editor: null as PreviewEditor | null,
+      unsubscribe: null as (() => void) | null,
       pathname: '',
       isShowClose: false,
       dialogTableVisible: false,
@@ -210,172 +203,14 @@ export default defineComponent({
       }
     },
 
-    focus: function (value) {
-      this.editor?.setFocusMode(value)
-    },
-
-    fontSize: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setFont({ fontSize: value })
-      }
-    },
-
-    lineHeight: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setFont({ lineHeight: value })
-      }
-    },
-
-    preferLooseListItem: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({
-          preferLooseListItem: value
-        })
-      }
-    },
-
-    tabSize: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setTabSize(value)
-      }
-    },
-
-    theme: function (value, oldValue) {
-      if (value !== oldValue && this.editor) {
-        // Agreement：Any black series theme needs to contain dark `word`.
-        if (/dark/i.test(value)) {
-          this.editor.setOptions({
-            mermaidTheme: 'dark',
-            vegaTheme: 'dark'
-          }, true)
-        } else {
-          this.editor.setOptions({
-            mermaidTheme: 'default',
-            vegaTheme: 'latimes'
-          }, true)
-        }
-      }
-    },
-
-    sequenceTheme: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ sequenceTheme: value }, true)
-      }
-    },
-
-    listIndentation: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setListIndentation(value)
-      }
-    },
-
-    frontmatterType: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ frontmatterType: value })
-      }
-    },
-
-    superSubScript: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ superSubScript: value }, true)
-      }
-    },
-
-    footnote: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ footnote: value }, true)
-      }
-    },
-
-    isHtmlEnabled: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ disableHtml: !value }, true)
-      }
-    },
-
-    isGitlabCompatibilityEnabled: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ isGitlabCompatibilityEnabled: value }, true)
-      }
-    },
-
-    hideQuickInsertHint: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ hideQuickInsertHint: value })
-      }
+    editorSettings (next: EditorSettings, previous: EditorSettings) {
+      const changed = Object.entries(next).filter(([key, value]) => previous[key as keyof EditorSettings] !== value)
+      if (changed.length) this.editor?.configure(Object.fromEntries(changed))
     },
 
     editorLineWidth: function (value, oldValue) {
       if (value !== oldValue) {
         setEditorWidth(value)
-      }
-    },
-
-    autoPairBracket: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ autoPairBracket: value })
-      }
-    },
-
-    autoPairMarkdownSyntax: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ autoPairMarkdownSyntax: value })
-      }
-    },
-
-    autoPairQuote: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ autoPairQuote: value })
-      }
-    },
-
-    trimUnnecessaryCodeBlockEmptyLines: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ trimUnnecessaryCodeBlockEmptyLines: value })
-      }
-    },
-
-    bulletListMarker: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ bulletListMarker: value })
-      }
-    },
-
-    orderListDelimiter: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ orderListDelimiter: value })
-      }
-    },
-
-    hideLinkPopup: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ hideLinkPopup: value })
-      }
-    },
-
-    autoCheck: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ autoCheck: value })
       }
     },
 
@@ -386,13 +221,6 @@ export default defineComponent({
           codeFontFamily: this.codeFontFamily,
           hideScrollbar: this.hideScrollbar
         })
-      }
-    },
-
-    codeBlockLineNumbers: function (value, oldValue) {
-      const { editor } = this
-      if (value !== oldValue && editor) {
-        editor.setOptions({ codeBlockLineNumbers: value }, true)
       }
     },
 
@@ -422,8 +250,6 @@ export default defineComponent({
         if (!editor || !spellchecker) return
         const { isInitialized } = spellchecker
 
-        // Set Muya's spellcheck container attribute.
-        editor.setOptions({ spellcheckEnabled: value })
 
         // Spell check is available but not initialized.
         if (value && !isInitialized) {
@@ -475,8 +301,7 @@ export default defineComponent({
         const { editor, spellchecker } = this
         if (!editor || !spellchecker) return
 
-        // Set Muya's spellcheck container attribute.
-        editor.setOptions({ spellcheckEnabled: !value })
+        editor.configure({ spellcheckerEnabled: !value })
 
         const { isEnabled } = spellchecker
         if (isEnabled) {
@@ -513,13 +338,13 @@ export default defineComponent({
       if (value && value !== oldValue) {
         this.scrollToCursor(0)
         // Hide float tools if needed.
-        this.editor && this.editor.hideAllFloatTools()
+        this.editor && this.editor.hideTools()
       }
     },
 
     sourceCode: function (value, oldValue) {
       if (value && value !== oldValue) {
-        this.editor && this.editor.hideAllFloatTools()
+        this.editor && this.editor.hideTools()
       }
     }
   },
@@ -527,101 +352,17 @@ export default defineComponent({
   created () {
     this.$nextTick(() => {
       const ele = this.$refs.editor
-      const {
-        focus: focusMode,
-        markdown,
-        preferLooseListItem,
-        typewriter,
-        autoPairBracket,
-        autoPairMarkdownSyntax,
-        autoPairQuote,
-        trimUnnecessaryCodeBlockEmptyLines,
-        bulletListMarker,
-        orderListDelimiter,
-        tabSize,
-        fontSize,
-        lineHeight,
-        codeBlockLineNumbers,
-        listIndentation,
-        frontmatterType,
-        superSubScript,
-        footnote,
-        isHtmlEnabled,
-        isGitlabCompatibilityEnabled,
-        hideQuickInsertHint,
-        editorLineWidth,
-        theme,
-        sequenceTheme,
-        spellcheckerEnabled,
-        hideLinkPopup,
-        autoCheck
-      } = this
-
-      // use muya UI plugins
-      Muya.use(TablePicker)
-      Muya.use(QuickInsert)
-      Muya.use(CodePicker)
-      Muya.use(EmojiPicker)
-      Muya.use(ImagePathPicker)
-      Muya.use(ImageSelector, {
-        unsplashAccessKey: process.env.UNSPLASH_ACCESS_KEY,
-        photoCreatorClick: this.photoCreatorClick
-      })
-      Muya.use(Transformer)
-      Muya.use(ImageToolbar)
-      Muya.use(FormatPicker)
-      Muya.use(FrontMenu)
-      Muya.use(LinkTools, {
-        jumpClick: this.jumpClick
-      })
-      Muya.use(FootnoteTool)
-      Muya.use(TableBarTools)
-
-      const options = {
-        focusMode,
-        markdown,
-        preferLooseListItem,
-        autoPairBracket,
-        autoPairMarkdownSyntax,
-        trimUnnecessaryCodeBlockEmptyLines,
-        autoPairQuote,
-        bulletListMarker,
-        orderListDelimiter,
-        tabSize,
-        fontSize,
-        lineHeight,
-        codeBlockLineNumbers,
-        listIndentation,
-        frontmatterType,
-        superSubScript,
-        footnote,
-        disableHtml: !isHtmlEnabled,
-        isGitlabCompatibilityEnabled,
-        hideQuickInsertHint,
-        hideLinkPopup,
-        autoCheck,
-        sequenceTheme,
-        spellcheckEnabled: spellcheckerEnabled,
-        getPathForFile: (file: File) => webUtils.getPathForFile(file),
-        imageAction: this.imageAction.bind(this),
-        imagePathPicker: this.imagePathPicker.bind(this),
+      if (!(ele instanceof HTMLElement)) return
+      const { editorLineWidth, typewriter, spellcheckerEnabled } = this
+      const editor = createPreviewEditor(ele, this.markdown ?? '', this.editorSettings, {
+        photoCreatorClick: this.photoCreatorClick,
+        jumpClick: this.jumpClick,
+        getPathForFile: file => webUtils.getPathForFile(file),
+        imageAction: this.imageAction,
+        imagePathPicker: this.imagePathPicker,
         clipboardFilePath: guessClipboardFilePath,
-        imagePathAutoComplete: this.imagePathAutoComplete.bind(this)
-      }
-
-      if (/dark/i.test(theme)) {
-        Object.assign(options, {
-          mermaidTheme: 'dark',
-          vegaTheme: 'dark'
-        })
-      } else {
-        Object.assign(options, {
-          mermaidTheme: 'default',
-          vegaTheme: 'latimes'
-        })
-      }
-
-      const editor = new Muya(ele, options)
+        imagePathAutoComplete: this.imagePathAutoComplete
+      })
       this.editor = editor
       const { container } = editor
 
@@ -635,41 +376,28 @@ export default defineComponent({
         this.scrollToCursor()
       }
 
-      // listen for bus events.
-      bus.$on('file-loaded', this.setMarkdownToEditor)
-      bus.$on('invalidate-image-cache', this.handleInvalidateImageCache)
-      bus.$on('undo', this.handleUndo)
-      bus.$on('redo', this.handleRedo)
-      bus.$on('selectAll', this.handleSelectAll)
-      bus.$on('export', this.handleExport)
-      bus.$on('print-service-clearup', this.handlePrintServiceClearup)
-      bus.$on('paragraph', this.handleEditParagraph)
-      bus.$on('format', this.handleInlineFormat)
-      bus.$on('searchValue', this.handleSearch)
-      bus.$on('replaceValue', this.handReplace)
-      bus.$on('find-action', this.handleFindAction)
-      bus.$on('insert-image', this.insertImage)
-      bus.$on('image-uploaded', this.handleUploadedImage)
-      bus.$on('file-changed', this.handleFileChange)
-      bus.$on('editor-blur', this.blurEditor)
-      bus.$on('editor-focus', this.focusEditor)
-      bus.$on('copyAsMarkdown', this.handleCopyPaste)
-      bus.$on('copyAsHtml', this.handleCopyPaste)
-      bus.$on('pasteAsPlainText', this.handleCopyPaste)
-      bus.$on('duplicate', this.handleParagraph)
-      bus.$on('createParagraph', this.handleParagraph)
-      bus.$on('deleteParagraph', this.handleParagraph)
-      bus.$on('insertParagraph', this.handleInsertParagraph)
-      bus.$on('scroll-to-header', this.scrollToHeader)
-      bus.$on('screenshot-captured', this.handleScreenShot)
-      bus.$on('switch-spellchecker-language', this.switchSpellcheckLanguage)
-
-      this.editor.on('change', (changes: Omit<ContentChange, 'id'>) => {
-        // WORKAROUND: "id: 'muya'"
-        this.$store.dispatch('LISTEN_FOR_CONTENT_CHANGE', Object.assign(changes, { id: 'muya' }))
+      this.unsubscribe = subscribe(on => {
+        bindEditorCommands(on, editor)
+        on('selectAll', this.handleSelectAll)
+        on('export', this.handleExport)
+        on('print-service-clearup', this.handlePrintServiceClearup)
+        on('paragraph', this.handleEditParagraph)
+        on('searchValue', this.handleSearch)
+        on('replaceValue', this.handReplace)
+        on('find-action', this.handleFindAction)
+        on('insert-image', this.insertImage)
+        on('image-uploaded', this.handleUploadedImage)
+        on('file-changed', this.handleFileChange)
+        on('scroll-to-header', this.scrollToHeader)
+        on('screenshot-captured', this.handleScreenShot)
+        on('switch-spellchecker-language', this.switchSpellcheckLanguage)
       })
 
-      this.editor.on('format-click', ({ event, formatType, data }: { event: MouseEvent, formatType: string, data: unknown }) => {
+      editor.on('change', changes => {
+        this.$store.dispatch('LISTEN_FOR_CONTENT_CHANGE', { ...changes, origin: 'preview' } satisfies ContentChange)
+      })
+
+      editor.on('formatClick', ({ event, formatType, data }) => {
         const ctrlOrMeta = (isOsx && event.metaKey) || (!isOsx && event.ctrlKey)
         if (formatType === 'link' && ctrlOrMeta) {
           this.$store.dispatch('FORMAT_LINK_CLICK', { data, dirname: window.DIRNAME })
@@ -689,7 +417,7 @@ export default defineComponent({
       })
 
       // Disabled due to #2120.
-      // this.editor.on('preview-image', ({ data }) => {
+      // editor.on('preview-image', ({ data }) => {
       //   if (this.imageViewer) {
       //     this.imageViewer.destroy()
       //   }
@@ -702,7 +430,7 @@ export default defineComponent({
       //   this.setImageViewerVisible(true)
       // })
 
-      this.editor.on('selectionChange', (changes: SelectionChange) => {
+      editor.on('selection', changes => {
         const { y } = changes.cursorCoords
         if (this.typewriter) {
           const startPosition = container.scrollTop
@@ -721,15 +449,14 @@ export default defineComponent({
           animatedScrollTo(container, container.scrollTop + (y - editableHeight), 0)
         }
 
-        this.selectionChange = changes
         this.$store.dispatch('SELECTION_CHANGE', changes)
       })
 
-      this.editor.on('selectionFormats', (formats: { type: string }[]) => {
+      editor.on('formats', formats => {
         this.$store.dispatch('SELECTION_FORMATS', formats)
       })
 
-      this.editor.on('contextmenu', (event: MouseEvent, selection: SelectionChange) => {
+      editor.on('contextMenu', (event, selection) => {
         if (!this.spellchecker) return
         const { isEnabled } = this.spellchecker
 
@@ -753,7 +480,7 @@ export default defineComponent({
                 .then(wordSuggestions => {
                   const replaceCallback = (replacement: string) => {
                     // wordRange := replace this range with the replacement
-                    editor.replaceWordInline(selection, wordRange, replacement, true)
+                    if (this.editor === editor) editor.replaceWord(selection, wordRange, replacement)
                   }
                   showContextMenu(event, selection, this.spellchecker, word, wordSuggestions, replaceCallback)
                 })
@@ -1001,32 +728,12 @@ export default defineComponent({
         })
     },
 
-    handleInvalidateImageCache () {
-      if (this.editor) {
-        this.editor.invalidateImageCache()
-      }
-    },
-
-    handleUndo () {
-      if (this.editor) {
-        this.editor.undo()
-      }
-    },
-
-    handleRedo () {
-      if (this.editor) {
-        this.editor.redo()
-      }
-    },
-
     handleSelectAll () {
       if (this.sourceCode) {
         return
       }
 
-      if (this.editor && (this.editor.hasFocus() || this.editor.contentState.selectedTableCells)) {
-        this.editor.selectAll()
-      } else {
+      if (!this.editor?.selectAll()) {
         const activeElement = document.activeElement
         if (activeElement instanceof HTMLInputElement || activeElement instanceof HTMLTextAreaElement) {
           activeElement.select()
@@ -1034,16 +741,9 @@ export default defineComponent({
       }
     },
 
-    // Custom copyAsMarkdown copyAsHtml pasteAsPlainText
-    handleCopyPaste (type: 'copyAsHtml' | 'copyAsMarkdown' | 'pasteAsPlainText') {
-      if (this.editor) {
-        this.editor[type]()
-      }
-    },
-
     insertImage (src: string) {
       if (!this.sourceCode) {
-        this.editor && this.editor.insertImage({ src })
+        this.editor && this.editor.insertImage(src)
       }
     },
 
@@ -1069,24 +769,22 @@ export default defineComponent({
       this.$nextTick(() => {
         if (!this.editor) return
         const { container } = this.editor
-        const { y } = this.editor.getSelection().cursorCoords
+        const y = this.editor.cursorY()
         animatedScrollTo(container, container.scrollTop + y - STANDAR_Y, duration)
       })
     },
 
     scrollToHighlight () {
-      return this.scrollToElement('.ag-highlight')
+      return this.scrollToElement(this.editor?.highlightTarget())
     },
 
     scrollToHeader (slug: string) {
-      return this.scrollToElement(`#${slug}`)
+      return this.scrollToElement(this.editor?.headingTarget(slug))
     },
 
-    scrollToElement (selector: string) {
+    scrollToElement (anchor?: Element | null) {
       if (!this.editor) return
-      // Scroll to search highlight word
       const { container } = this.editor
-      const anchor = document.querySelector(selector)
       if (anchor) {
         const { y } = anchor.getBoundingClientRect()
         const DURATION = 300
@@ -1213,79 +911,16 @@ export default defineComponent({
       }
     },
 
-    // handle `duplicate`, `delete`, `create paragraph below`
-    handleParagraph (type: string) {
-      const { editor } = this
-      if (editor) {
-        switch (type) {
-          case 'duplicate': {
-            return editor.duplicate()
-          }
-          case 'createParagraph': {
-            return editor.insertParagraph('after', '', true)
-          }
-          case 'deleteParagraph': {
-            return editor.deleteParagraph()
-          }
-          default:
-            console.error(`unknow paragraph edit type: ${type}`)
-        }
-      }
-    },
-
-    handleInlineFormat (type: string) {
-      this.editor && this.editor.format(type)
-    },
-
     handleDialogTableConfirm () {
       this.dialogTableVisible = false
       this.editor && this.editor.createTable(this.tableChecker)
     },
 
-    // listen for `open-single-file` event, it will call this method only when open a new file.
-    setMarkdownToEditor ({ id, markdown, cursor }: Events['file-loaded'][0]) {
-      const { editor } = this
-      if (editor) {
-        editor.clearHistory()
-        if (cursor) {
-          editor.setMarkdown(markdown, cursor, true)
-        } else {
-          editor.setMarkdown(markdown)
-        }
-      }
-    },
-
-    // listen for markdown change form source mode or change tabs etc
-    handleFileChange ({ id, markdown, cursor, renderCursor, history }: Events['file-changed'][0]) {
-      const { editor } = this
+    handleFileChange (document: Events['file-changed'][0]) {
       this.$nextTick(() => {
-        if (editor) {
-          if (history) {
-            editor.setHistory(history)
-          }
-          if (typeof markdown === 'string') {
-            editor.setMarkdown(markdown, cursor, renderCursor)
-          } else if (cursor) {
-            editor.setCursor(cursor)
-          }
-          if (renderCursor) {
-            this.scrollToCursor(0)
-          }
-        }
+        this.editor?.restore(document)
+        if (document.renderCursor) this.scrollToCursor(0)
       })
-    },
-
-    handleInsertParagraph (location: string) {
-      const { editor } = this
-      editor && editor.insertParagraph(location)
-    },
-
-    blurEditor () {
-      this.editor?.blur(false, true)
-    },
-
-    focusEditor () {
-      this.editor?.focus()
     },
 
     handleScreenShot () {
@@ -1295,34 +930,7 @@ export default defineComponent({
     }
   },
   beforeDestroy () {
-    bus.$off('file-loaded', this.setMarkdownToEditor)
-    bus.$off('invalidate-image-cache', this.handleInvalidateImageCache)
-    bus.$off('undo', this.handleUndo)
-    bus.$off('redo', this.handleRedo)
-    bus.$off('selectAll', this.handleSelectAll)
-    bus.$off('export', this.handleExport)
-    bus.$off('print-service-clearup', this.handlePrintServiceClearup)
-    bus.$off('paragraph', this.handleEditParagraph)
-    bus.$off('format', this.handleInlineFormat)
-    bus.$off('searchValue', this.handleSearch)
-    bus.$off('replaceValue', this.handReplace)
-    bus.$off('find-action', this.handleFindAction)
-    bus.$off('insert-image', this.insertImage)
-    bus.$off('image-uploaded', this.handleUploadedImage)
-    bus.$off('file-changed', this.handleFileChange)
-    bus.$off('editor-blur', this.blurEditor)
-    bus.$off('editor-focus', this.focusEditor)
-    bus.$off('copyAsMarkdown', this.handleCopyPaste)
-    bus.$off('copyAsHtml', this.handleCopyPaste)
-    bus.$off('pasteAsPlainText', this.handleCopyPaste)
-    bus.$off('duplicate', this.handleParagraph)
-    bus.$off('createParagraph', this.handleParagraph)
-    bus.$off('deleteParagraph', this.handleParagraph)
-    bus.$off('insertParagraph', this.handleInsertParagraph)
-    bus.$off('scroll-to-header', this.scrollToHeader)
-    bus.$off('screenshot-captured', this.handleScreenShot)
-    bus.$off('switch-spellchecker-language', this.switchSpellcheckLanguage)
-
+    this.unsubscribe?.()
     document.removeEventListener('keyup', this.keyup)
 
     this.editor?.destroy()

@@ -302,3 +302,25 @@ test('Image selector positions its input near the right edge in RTL mode', async
     await expect(box).toBeHidden()
   })
 })
+
+test('Table row and column menus hide list markers', async () => {
+  const pathname = test.info().outputPath('table.md')
+  await writeFile(pathname, '| A | B |\n| --- | --- |\n| one | two |\n')
+  await withEditor(async (app, page) => {
+    await app.evaluate(({ BrowserWindow, ipcMain }, file) => {
+      ipcMain.emit('app-open-file-by-id', BrowserWindow.getAllWindows()[0].id, file)
+    }, pathname)
+    const table = page.locator('[contenteditable=true] table').first()
+    for (const [side, label] of [['left', 'Insert Row Above'], ['bottom', 'Insert Column Left']]) {
+      await table.locator('td').first().click()
+      await table.locator('.ag-drag-handler.' + side).first().click()
+      const items = page.locator('.ag-table-bar-tools li')
+      await expect(items.first()).toHaveText(label)
+      await expect(items.first()).toBeVisible()
+      for (const item of await items.all()) {
+        await expect(item).toHaveCSS('list-style-type', 'none')
+      }
+      await page.keyboard.press('Escape')
+    }
+  })
+})

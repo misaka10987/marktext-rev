@@ -1,4 +1,4 @@
-import { getImageInfo } from 'muya/lib/utils'
+import { resolveImageSource } from '../editor/markdown'
 
 class MarkdownPrint {
   private container?: HTMLElement
@@ -21,7 +21,7 @@ class MarkdownPrint {
       const images = printContainer.getElementsByTagName('img')
       for (const image of images) {
         const rawSrc = image.getAttribute('src')
-        if (rawSrc) image.src = getImageInfo(rawSrc).src
+        if (rawSrc) image.src = resolveImageSource(rawSrc)
       }
     }
     document.body.appendChild(printContainer)

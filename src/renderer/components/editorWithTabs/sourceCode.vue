@@ -5,11 +5,11 @@
 <script lang="ts">
 import type { DocumentState } from '@/store/help'
 import { defineComponent, type PropType } from 'vue'
-import bus, { type Events, type ImageAction } from '@/bus'
+import bus, { subscribe, type Events, type ImageAction } from '@/bus'
 import { createSourceEditor } from '@/sourceEditor'
-import { wordCount } from 'muya/lib/utils'
+import { wordCount, toPreviewCursor } from '@/editor/markdown'
 import { mapState } from '@/store/mapState'
-import { adjustCursor } from '../../util'
+import type { ContentChange } from '@/editor/contracts'
 
 export default defineComponent({
   props: {
@@ -25,6 +25,7 @@ export default defineComponent({
   data () {
     return {
       editor: null as ReturnType<typeof createSourceEditor> | null,
+      unsubscribe: null as (() => void) | null,
       tabId: null as string | null
     }
   },
@@ -33,17 +34,16 @@ export default defineComponent({
     this.editor = createSourceEditor(this.$refs.sourceCode as HTMLElement, this.commitUpdate)
     this.tabId = this.currentTab.id ?? null
     this.editor.load(this.markdown ?? '', this.cursor)
-    bus.$on('file-loaded', this.handleFileChange)
-    bus.$on('file-changed', this.handleFileChange)
-    bus.$on('selectAll', this.handleSelectAll)
-    bus.$on('image-action', this.handleImageAction)
+    this.unsubscribe = subscribe(on => {
+      on('file-loaded', this.handleFileChange)
+      on('file-changed', this.handleFileChange)
+      on('selectAll', this.handleSelectAll)
+      on('image-action', this.handleImageAction)
+    })
   },
 
   beforeDestroy () {
-    bus.$off('file-loaded', this.handleFileChange)
-    bus.$off('file-changed', this.handleFileChange)
-    bus.$off('selectAll', this.handleSelectAll)
-    bus.$off('image-action', this.handleImageAction)
+    this.unsubscribe?.()
 
     const { editor, tabId: id } = this
     if (!editor) return
@@ -53,17 +53,8 @@ export default defineComponent({
     this.editor = null
     if (!id || id !== this.currentTab.id) return
 
-    // Only Muya needs positions adjusted around tables, fences and blank lines.
-    const lines = markdown.split('\n')
-    const convert = (pos: typeof selection.anchor) =>
-      adjustCursor(pos, lines[pos.line - 1], lines[pos.line], lines[pos.line + 1])
-    let anchor = convert(selection.anchor)
-    let focus = convert(selection.focus)
-    if (anchor && focus && anchor.line > focus.line) [anchor, focus] = [focus, anchor]
-    const cursor = anchor && focus
-      ? { anchor, focus, isCollapsed: anchor.line === focus.line && anchor.ch === focus.ch }
-      : null
-    this.$store.dispatch('LISTEN_FOR_CONTENT_CHANGE', { id, markdown, cursor, wordCount: wordCount(markdown) })
+    const cursor = toPreviewCursor(markdown, selection)
+    this.$store.dispatch('LISTEN_FOR_CONTENT_CHANGE', { origin: 'source', id, markdown, cursor, wordCount: wordCount(markdown) } satisfies ContentChange)
     bus.$emit('file-changed', { id, markdown, cursor, renderCursor: true })
   },
 
@@ -78,7 +69,7 @@ export default defineComponent({
       }
       // Save and tab shortcuts may run before a debounced update would fire.
       const markdown = editor.markdown()
-      this.$store.dispatch('LISTEN_FOR_CONTENT_CHANGE', { id, markdown, cursor, wordCount: wordCount(markdown) })
+      this.$store.dispatch('LISTEN_FOR_CONTENT_CHANGE', { origin: 'source', id, markdown, cursor, wordCount: wordCount(markdown) } satisfies ContentChange)
     },
     handleImageAction ({ id, result, alt }: ImageAction) {
       this.editor?.replaceImage(id, alt, result)

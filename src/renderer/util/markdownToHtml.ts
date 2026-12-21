@@ -1,7 +1,7 @@
-import ExportHtml from 'muya/lib/utils/exportHtml'
+import { renderPreview } from '../editor'
 
 const markdownToHtml = async (markdown: string) => {
-  const html = await new ExportHtml(markdown).renderHtml()
+  const html = await renderPreview(markdown)
   return `<article class="markdown-body">${html}</article>`
 }
 

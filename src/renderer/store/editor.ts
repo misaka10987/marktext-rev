@@ -1,3 +1,4 @@
+import type { ContentChange, ImagePathEntry, SelectionChange } from '../editor/contracts'
 import type { ActionContext } from 'vuex'
 import type { RootState } from './index'
 import type { OpenOptions, SaveDocument } from 'common/ipc'
@@ -43,28 +44,6 @@ interface State {
 }
 type Context = ActionContext<State, RootState>
 type TabMove = { fromId: string, toId?: string | null }
-export type ContentChange = Pick<DocumentState, 'id' | 'markdown'> & Partial<Pick<DocumentState, 'cursor' | 'history' | 'wordCount'>> & { toc?: Heading[] }
-export interface ImagePathEntry { type: string, file: string }
-interface SelectionPoint {
-  key: string
-  offset: number
-  type: string
-  block: { text: string, functionType?: string }
-}
-export interface SelectionChange {
-  cursorCoords: { y: number }
-  start: SelectionPoint
-  end: SelectionPoint
-  affiliation: {
-    type: string
-    functionType?: string
-    children: { isLooseListItem: boolean }[]
-    isLooseListItem: boolean
-    listItemType?: string
-    listType?: string
-  }[]
-}
-
 const autoSaveTimers = new Map<string, ReturnType<typeof setTimeout>>()
 
 const state: State = {
@@ -967,8 +946,9 @@ const actions = {
   },
 
   // Content change from realtime preview editor and source code editor
-  // WORKAROUND: id is "muya" if changes come from muya and not source code editor! So we don't have to apply the workaround.
-  LISTEN_FOR_CONTENT_CHANGE ({ commit, dispatch, state, rootState }: Context, { id, markdown, wordCount, cursor, history, toc }: ContentChange) {
+  LISTEN_FOR_CONTENT_CHANGE ({ commit, dispatch, state, rootState }: Context, change: ContentChange) {
+    let { markdown } = change
+    const { wordCount, cursor, history, toc } = change
     const { autoSave } = rootState.preferences
     const {
       id: currentId,
@@ -979,16 +959,14 @@ const actions = {
     } = state.currentFile
     const { listToc } = state
 
-    if (!id) {
-      throw new Error('Listen for document change but id was not set!')
-    } else if (!currentId || state.tabs.length === 0) {
+    if (!currentId || state.tabs.length === 0) {
       // Discard changes - this case should normally not occur.
       return
-    } else if (id !== 'muya' && currentId !== id) {
+    } else if (change.origin === 'source' && currentId !== change.id) {
       // WORKAROUND: We commit changes after switching the tab in source code mode.
       // Update old tab or discard changes
       for (const tab of state.tabs) {
-        if (tab.id && tab.id === id) {
+        if (tab.id === change.id) {
           tab.markdown = adjustTrailingNewlines(markdown, tab.trimTrailingNewline)
           // Set cursor
           if (cursor) {
