@@ -4,6 +4,10 @@
   "description": "Next generation markdown editor",
   "license": "MIT",
   "main": "./dist/electron/main.js",
+  "private": true,
+  "workspaces":[
+    "docs"
+  ],
   "scripts": {
     "release": "echo 'Please run \"build\" or \"release:{linux,mac,win}\"' && exit 1",
     "release:linux": "node .electron-vue/build.mts && electron-builder build --linux",
@@ -131,7 +135,6 @@
   "trustedDependencies": [
     "electron"
   ],
-  "packageManager": "bun@1.4.5",
   "patchedDependencies": {
     "@hfelix/spellchecker@4.1.0": "patches/@hfelix%2Fspellchecker@4.1.0.patch",
     "fontmanager-redux@1.1.0": "patches/fontmanager-redux@1.1.0.patch",
