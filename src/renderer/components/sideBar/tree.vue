@@ -68,14 +68,9 @@
       </div>
     </div>
     <div v-else class="open-project">
-      <div class="centered-group">
-        <svg aria-hidden="true" :viewBox="FolderIcon.viewBox">
-          <use :xlink:href="FolderIcon.url"></use>
-        </svg>
-        <button class="button-primary" @click="openFolder">
-          Open Folder
-        </button>
-      </div>
+      <button class="button-primary" @click="openFolder">
+        Open Folder
+      </button>
     </div>
   </div>
 </template>
@@ -90,14 +85,12 @@ import OpenedFile from './treeOpenedTab.vue'
 import { mapState } from '@/store/mapState'
 import bus from '../../bus'
 import { createFileOrDirectoryMixins } from '../../mixins'
-import FolderIcon from '@/assets/icons/undraw_folder.svg'
 
 export default defineComponent({
   mixins: [createFileOrDirectoryMixins],
   data () {
     return {
       depth: 0,
-      FolderIcon,
       showDirectories: true,
       showNewInput: false,
       showOpenedFiles: true,
@@ -303,20 +296,6 @@ export default defineComponent({
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
-    padding-bottom: 100px;
-    & .centered-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    & svg {
-      width: 120px;
-      fill: var(--themeColor);
-    }
-    & button.button-primary {
-      display: block;
-      margin-top: 20px;
-    }
   }
   .new-input {
     outline: none;
