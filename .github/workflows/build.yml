@@ -26,6 +26,8 @@ jobs:
       - run: bun install --frozen-lockfile --ignore-scripts
       - name: Check TypeScript and Vue templates
         run: bun run typecheck
+      - name: Check CommonMark and GFM regressions
+        run: bun run test:specs --regressions
       - name: Require zero Biome diagnostics
         shell: bash
         run: |

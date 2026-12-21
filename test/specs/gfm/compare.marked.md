@@ -1,3 +1,5 @@
+> Historical report. The old runner treated a Promise as a passing result. Run `bun run test:specs` for current results.
+
 ## Compare with `marked.js`
 
 Marked.js failed examples count: 1

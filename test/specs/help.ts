@@ -11,8 +11,12 @@ export interface Example {
 }
 
 export const differ = new HtmlDiffer({ ignoreSelfClosingSlash: true, ignoreAttributes: ['id', 'class'] })
-export const passes = ({ markdown, html }: Example) =>
-  differ.isEqual(removeCustomClass(marked(markdown, MT_MARKED_OPTIONS)), html)
+export const passes = ({ markdown, html }: Example) => {
+  const equal = differ.isEqual(removeCustomClass(marked(markdown, MT_MARKED_OPTIONS)), html)
+  // v4 returned a Promise, which made every example appear to pass in the old reports.
+  if (typeof equal !== 'boolean') throw new TypeError('Expected a synchronous HTML comparison')
+  return equal
+}
 
 export const removeCustomClass = (html: string) => {
   const customClass = ['indented-code-block', 'fenced-code-block', 'task-list-item']
