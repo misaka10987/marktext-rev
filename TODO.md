@@ -128,7 +128,8 @@
 - [x] 将剩余 11 个单测文件、Markdown 测试辅助模块及规范检查和报告脚本迁入 TS。`test/unit/` 和 `test/specs/` 无剩余 JS。为缺少声明的 `@markedjs/html-differ` 补充一个最小声明，包提供类型后移除。
 - [x] 删除主进程和渲染进程各自的旧 jsconfig，Vetur 使用根 tsconfig。CI 已运行的 `bun run typecheck` 先检查文件清单和 Vue 脚本，再运行 vue-tsc。例外逐文件列在 `.electron-vue/check-types.mts`，迁移后必须删除对应项。Muya 内部与生成的覆盖率目录不参与清单检查。
 - [ ] 按模块迁移剩余 22 个渲染进程业务 JS，包含 commands 7 个、contextMenu 10 个、node 2 个和 spellchecker 3 个。另保留生成的 `assets/symbolIcon/index.js`。在这些模块和 Muya 的类型边界就绪前保留 allowJs。
-- [ ] 下一批迁移 `test/e2e/` 的 4 个 JS，复用 Playwright 类型。安装、打包钩子和工具脚本（`.electron-vue/` 4 个、`tools/` 3 个）需兼容直接由 Node 或打包器执行，优先用独立 checkJs 配置验证。保留 Vetur 规定的 JS 入口。
+- [x] 将 `test/e2e/` 的 4 个 JS 迁入 TypeScript，复用 Playwright、Electron 和快捷键 IPC 类型。脚本检查覆盖 E2E 源码，排除运行结果。类型检查、lint、应用打包及 Linux 下 16 项 E2E 通过。
+- [ ] 安装、打包钩子和工具脚本（`.electron-vue/` 4 个、`tools/` 3 个）需兼容直接由 Node 或打包器执行，优先用独立 checkJs 配置验证。保留 Vetur 规定的 JS 入口。
 - [x] 单独评估规范差异。用同一比较器分别运行 main（0ecf6a7）和本批代码，CommonMark 通过 544/652，GFM 通过 23/24，失败编号完全相同。旧报告的零失败与实测不符。未改动解析器或覆盖样例。在线更新在临时目录验证成功，当前 GFM 页面提取到 28 个样例，仓库保留 24 个。
 - 初始提交 `1e9320b` 中的 html-differ 4.0.0 返回 Promise，旧脚本未等待结果，误报零失败。等待后与当前比较器的失败编号完全一致。固定邮箱编码随机值后，初始与当前解析器的 676 份 HTML 相同。109 项既有差异主要涉及强调（36）、链接和图片（31）、列表（22）。CI 通过 `bun run test:specs --regressions` 按规范和编号核对新增失败与已失效的例外。完整检查仍报告全部差异。
 - 本批类型检查、lint 和 572 项单测通过。用临时文件验证检查能拒绝新增 JS、未声明 TS 的 Vue 普通脚本及 script setup。规范检查仍失败。

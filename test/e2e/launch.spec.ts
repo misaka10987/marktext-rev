@@ -1,9 +1,11 @@
+import type { Requests, Keybindings } from 'common/ipc'
+import type { ElectronApplication, Page } from 'playwright'
 import { expect, test } from '@playwright/test'
-import { launchElectron } from './helpers.js'
+import { launchElectron } from './helpers'
 
 test.describe('Check Launch MarkText', async () => {
-  let app = null
-  let page = null
+  let app: ElectronApplication
+  let page: Page
 
   test.beforeAll(async () => {
     const { app: electronApp, page: firstPage } = await launchElectron()
@@ -12,12 +14,12 @@ test.describe('Check Launch MarkText', async () => {
   })
 
   test.afterAll(async () => {
-    await app.close()
+    await app?.close()
   })
 
   test('Empty MarkText', async () => {
     await expect(page.locator('[contenteditable=true]').first()).toBeVisible()
-    await expect.poll(() => page.evaluate(() => !!window.Prism?.languages.yaml)).toBe(true)
+    await expect.poll(() => page.evaluate(() => !!(window as Window & { Prism?: { languages: { yaml?: unknown } } }).Prism?.languages.yaml)).toBe(true)
     const title = await page.title()
     expect(/^MarkText|Untitled-1 - MarkText$/.test(title)).toBeTruthy()
   })
@@ -43,9 +45,9 @@ test.describe('Check Launch MarkText', async () => {
   test('Keybinding settings round-trip as maps and reject plain objects', async () => {
     const result = await page.evaluate(async () => {
       // biome-ignore lint/style/noCommonJs: Playwright evaluates this callback in Electron's renderer without ESM imports.
-      const { ipcRenderer } = window.require('electron')
-      const read = () => ipcRenderer.invoke('mt::keybinding-get-pref-keybindings')
-      const save = bindings => ipcRenderer.invoke('mt::keybinding-save-user-keybindings', bindings)
+      const { ipcRenderer }: typeof import('electron') = window.require('electron')
+      const read = (): Promise<ReturnType<Requests['mt::keybinding-get-pref-keybindings']>> => ipcRenderer.invoke('mt::keybinding-get-pref-keybindings')
+      const save = (bindings: Keybindings | Record<string, string>): Promise<boolean> => ipcRenderer.invoke('mt::keybinding-save-user-keybindings', bindings)
       const { defaultKeybindings, userKeybindings } = await read()
       try {
         const saved = await save(new Map([['file.save', '']]))
@@ -63,14 +65,14 @@ test.describe('Check Launch MarkText', async () => {
     const opened = app.waitForEvent('window')
     await app.evaluate(({ ipcMain }) => ipcMain.emit('mt::open-setting-window'))
     const prefs = await opened
-    const errors = []
+    const errors: string[] = []
     prefs.on('pageerror', error => errors.push(error.message))
     const items = prefs.locator('.pref-sidebar .category .item')
     await expect(items).toHaveCount(7)
     const clipped = await items.evaluateAll(nodes => nodes.filter(node => {
-      const icon = node.querySelector('svg').getBoundingClientRect()
-      const shape = node.querySelector('use').getBoundingClientRect()
-      return !shape.width || !shape.height || shape.width > icon.width + 1 || shape.height > icon.height + 1
+      const icon = node.querySelector('svg')?.getBoundingClientRect()
+      const shape = node.querySelector('use')?.getBoundingClientRect()
+      return !icon || !shape || !shape.width || !shape.height || shape.width > icon.width + 1 || shape.height > icon.height + 1
     }).map(node => node.textContent))
     expect(clipped).toEqual([])
 

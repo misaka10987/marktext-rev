@@ -1,22 +1,23 @@
+import type { ElectronApplication, Page } from 'playwright'
 import { expect, test } from '@playwright/test'
 import { readFile, writeFile } from 'node:fs/promises'
-import { launchElectron } from './helpers.js'
+import { launchElectron } from './helpers'
 
 // Playwright's CDP key events bypass Electron's before-input-event shortcuts.
-const shortcut = (app, keyCode, modifiers = ['control']) =>
+const shortcut = (app: ElectronApplication, keyCode: string, modifiers: Electron.KeyboardInputEvent['modifiers'] = ['control']) =>
   app.evaluate(({ BrowserWindow }, { keyCode, modifiers }) => {
     const win = BrowserWindow.getAllWindows()[0]
     win.focus()
-    for (const type of ['keyDown', 'keyUp']) {
+    for (const type of ['keyDown', 'keyUp'] as const) {
       win.webContents.sendInputEvent({ type, keyCode, modifiers })
     }
   }, { keyCode, modifiers })
 
-const saveShortcut = app => shortcut(app, 'S', [process.platform === 'darwin' ? 'meta' : 'control'])
+const saveShortcut = (app: ElectronApplication) => shortcut(app, 'S', [process.platform === 'darwin' ? 'meta' : 'control'])
 
-const toggleSource = app => process.platform === 'darwin' ? shortcut(app, 'S', ['meta', 'alt']) : shortcut(app, 'E')
+const toggleSource = (app: ElectronApplication) => process.platform === 'darwin' ? shortcut(app, 'S', ['meta', 'alt']) : shortcut(app, 'E')
 
-const withEditor = async run => {
+const withEditor = async (run: (app: ElectronApplication, page: Page) => Promise<void>) => {
   const { app, page } = await launchElectron()
   try {
     await run(app, page)
@@ -49,8 +50,9 @@ test('Open a Markdown file and save edits through the File menu', async () => {
     await expect(tab).toHaveClass(/unsaved/)
     await app.evaluate(({ BrowserWindow, Menu }) => {
       const win = BrowserWindow.getAllWindows()[0]
-      const file = Menu.getApplicationMenu().items.find(item => item.label.replace('&', '') === 'File')
-      const save = file.submenu.items.find(item => item.label === 'Save')
+      const file = Menu.getApplicationMenu()?.items.find(item => item.label.replace('&', '') === 'File')
+      const save = file?.submenu?.items.find(item => item.label === 'Save')
+      if (!save) throw new Error('Missing Save menu item')
       save.click(save, win)
     })
     await expect.poll(() => readFile(pathname, 'utf8')).toContain('updated')
@@ -134,7 +136,9 @@ test('Word count stays inside the editor when the sidebar collapses', async () =
       if (await sidebar.locator('.right-column').isVisible() !== expanded) await files.click()
       await expect(sidebar.locator('.right-column')).toBeVisible({ visible: expanded })
       const bounds = await sidebar.boundingBox()
-      expect((await counter.boundingBox()).x).toBeGreaterThanOrEqual(bounds.x + bounds.width)
+      const counterBounds = await counter.boundingBox()
+      if (!bounds || !counterBounds) throw new Error('Sidebar or word counter is hidden')
+      expect(counterBounds.x).toBeGreaterThanOrEqual(bounds.x + bounds.width)
     }
   })
 })
@@ -235,7 +239,7 @@ test('Quick insert follows the editor, resizes and closes without leaving an act
     const editor = page.locator('.editor-component')
     await expect(editor).toContainText('start')
     // Select a known paragraph instead of relying on OS-specific document navigation.
-    const openAt = async text => {
+    const openAt = async (text: string) => {
       const target = editor.getByText(text, { exact: true }).last()
       await target.evaluate(el => el.scrollIntoView({ block: 'center' }))
       await target.selectText()
@@ -247,6 +251,7 @@ test('Quick insert follows the editor, resizes and closes without leaving an act
     await expect(box).toHaveCSS('opacity', '1')
     await expect(box.locator('.ag-popper-arrow')).toBeInViewport()
     const initial = await box.boundingBox()
+    if (!initial) throw new Error('Quick insert menu is hidden')
     await page.keyboard.insertText('table')
     await expect.poll(async () => (await box.boundingBox())?.height).toBeLessThan(initial.height)
     await editor.evaluate(el => { el.scrollTop += 12 })

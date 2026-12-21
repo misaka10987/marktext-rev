@@ -1,8 +1,9 @@
+import type { ElectronApplication } from 'playwright'
 import { expect, test } from '@playwright/test'
-import { launchElectron } from './helpers.js'
+import { launchElectron } from './helpers'
 
 test.describe('Test XSS Vulnerabilities', async () => {
-  let app = null
+  let app: ElectronApplication
 
   test.beforeAll(async () => {
     const { app: electronApp } = await launchElectron(['test/e2e/data/xss.md'])
@@ -13,7 +14,7 @@ test.describe('Test XSS Vulnerabilities', async () => {
   })
 
   test.afterAll(async () => {
-    await app.close()
+    await app?.close()
   })
 
   test('Load malicious document', async () => {

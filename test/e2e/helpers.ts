@@ -4,15 +4,16 @@ import electronPath from 'electron'
 
 const mainEntrypoint = 'dist/electron/main.js'
 
-const launchElectron = async userArgs => {
-  userArgs = userArgs || []
+const launchElectron = async (userArgs: string[] = []) => {
+  const executablePath: unknown = electronPath
+  if (typeof executablePath !== 'string') throw new Error('Expected the Electron executable path')
   const args = [mainEntrypoint, '--user-data-dir', test.info().outputPath('profile')].concat(userArgs)
   // Keep native window visibility and focus checks working without showing windows on the desktop.
   if (process.platform === 'linux' && process.env.MARKTEXT_E2E_HEADED !== '1') {
     args.push('--ozone-platform=headless')
   }
   const app = await test.step('Launch Electron', () => _electron.launch({
-    executablePath: electronPath,
+    executablePath,
     args,
     timeout: process.platform === 'darwin' ? 60000 : 30000
   }))

@@ -29,10 +29,10 @@ const legacy = new Set([
 ])
 
 const problems: string[] = []
-for (const root of ['src', 'test/unit', 'test/specs']) {
+for (const root of ['src', 'test/unit', 'test/specs', 'test/e2e']) {
   for (const entry of readdirSync(root, { recursive: true, encoding: 'utf8' })) {
     const filename = root + '/' + entry.replaceAll('\\', '/')
-    if (filename.startsWith('src/muya/') || filename.startsWith('test/unit/coverage/')) continue
+    if (filename.startsWith('src/muya/') || filename.startsWith('test/unit/coverage/') || filename.startsWith('test/e2e/test-results/')) continue
     if (/\.[cm]?jsx?$/i.test(filename)) {
       if (!legacy.delete(filename)) problems.push(filename + ' requires TypeScript')
     } else if (filename.endsWith('.vue')) {
