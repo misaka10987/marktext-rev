@@ -1,6 +1,9 @@
+import { describe, expect, it } from 'vitest'
 import pasteCtrl from 'muya/lib/contentState/pasteCtrl'
 
-class ContentState {}
+class ContentState {
+  declare standardizeHTML: (html: string) => string
+}
 pasteCtrl(ContentState)
 
 describe('URL paste', () => {

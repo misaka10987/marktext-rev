@@ -1,35 +1,12 @@
-import ContentState from '../../../src/muya/lib/contentState'
-import EventCenter from '../../../src/muya/lib/eventHandler/event'
-import ExportMarkdown from '../../../src/muya/lib/utils/exportMarkdown'
-import { MUYA_DEFAULT_OPTION } from '../../../src/muya/lib/config'
+import { describe, expect, it } from 'vitest'
+import { roundTrip } from '../markdownParser'
 import * as templates from '../markdown'
 
 const defaultOptions = { endOfLine: 'lf' }
 const defaultOptionsCrlf = Object.assign({}, defaultOptions, { endOfLine: 'crlf' })
 
-const createMuyaContext = options => {
-  const ctx = {}
-  ctx.options = Object.assign({}, MUYA_DEFAULT_OPTION, options)
-  ctx.eventCenter = new EventCenter()
-  ctx.contentState = new ContentState(ctx, ctx.options)
-  // A parser-only context has no mounted editor for asynchronous syntax highlighting.
-  ctx.contentState.render = () => {}
-  return ctx
-}
-
-// ----------------------------------------------------------------------------
-// Muya parser (Markdown to HTML to Markdown)
-//
-
-const verifyMarkdown = (markdown, options) => {
-  const ctx = createMuyaContext(options)
-  ctx.contentState.importMarkdown(markdown)
-
-  const blocks = ctx.contentState.getBlocks()
-  const exportedMarkdown = new ExportMarkdown(blocks).generate()
-
-  // FIXME: We always need to add a new line at the end of the document. Add a option to disable the new line.
-  // Muya always use LF line endings.
+const verifyMarkdown = (markdown: string, options: typeof defaultOptions) => {
+  const exportedMarkdown = roundTrip(markdown, options)
   expect(exportedMarkdown).to.equal(markdown)
 }
 

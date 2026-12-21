@@ -1,36 +1,33 @@
 // This file is copy from marked and modified.
-import { removeCustomClass, padding } from '../help.js'
+import { differ, passes, padding, type Example } from '../help.ts'
 import { MT_MARKED_OPTIONS } from '../config.ts'
 import { marked as markedJs } from 'marked'
 import marked from '../../../src/muya/lib/parser/marked/index.js'
-import { HtmlDiffer } from '@markedjs/html-differ'
 import fs from 'fs'
 import path from 'path'
 
-const options = { ignoreSelfClosingSlash: true, ignoreAttributes: ['id', 'class'] }
-
-const htmlDiffer = new HtmlDiffer(options)
-
 const getSpecs = async () => {
-  const version = await fetch('https://raw.githubusercontent.com/commonmark/commonmark.js/master/package.json')
-    .then(res => res.json())
-    .then(pkg => pkg.version.replace(/^(\d+\.\d+).*$/, '$1'))
-
-  return fetch(`https://spec.commonmark.org/${version}/spec.json`)
-    .then(res => res.json())
-    .then(specs => ({ specs, version }))
+  const version = '0.30'
+  const response = await fetch(`https://spec.commonmark.org/${version}/spec.json`)
+  if (!response.ok) throw new Error(`CommonMark returned HTTP ${response.status}`)
+  const specs: unknown = await response.json()
+  if (!Array.isArray(specs) || specs.length !== 652 || !specs.every(spec =>
+    spec && typeof spec.markdown === 'string' && typeof spec.html === 'string' &&
+    typeof spec.section === 'string' && Number.isInteger(spec.example))) {
+    throw new Error('Invalid CommonMark 0.30 data')
+  }
+  return { specs: specs as Example[], version }
 }
 
-const getMarkedSpecs = async (version) => {
-  return fetch(`https://raw.githubusercontent.com/markedjs/marked/master/test/specs/commonmark/commonmark.${version}.json`)
-    .then(res => res.json())
-}
-
-export const writeResult = (version, specs, markedSpecs, type = 'commonmark') => {
+export const writeResult = (version: string, specs: Example[], type: 'commonmark' | 'gfm') => {
   let result = '## Test Result\n\n'
+  // Compare the installed marked release against exactly the same examples.
+  const markedSpecs = specs.map(({ markdown, html }) => ({
+    shouldFail: !differ.isEqual(markedJs(markdown, { async: false }), html)
+  }))
   const totalCount = specs.length
   const failedCount = specs.filter(s => s.shouldFail).length
-  const classifiedResult = {}
+  const classifiedResult: Record<string, { count: number, failed: number, failedExamples: number[] }> = Object.create(null)
   for (const spec of specs) {
     const { example, section, shouldFail } = spec
     const item = classifiedResult[section]
@@ -93,7 +90,7 @@ export const writeResult = (version, specs, markedSpecs, type = 'commonmark') =>
   compareResult += `MarkText failed examples count: ${failedCount}\n\n`
   let count = 0
   specs.forEach((spec, i) => {
-    if (spec.shouldFail !== markedSpecs[i].shouldFail) {
+    if (Boolean(spec.shouldFail) !== markedSpecs[i].shouldFail) {
       count++
       const acturalHtml = marked(spec.markdown, MT_MARKED_OPTIONS)
 
@@ -117,20 +114,14 @@ export const writeResult = (version, specs, markedSpecs, type = 'commonmark') =>
   fs.writeFileSync(path.join(import.meta.dirname, comparePath), compareResult)
 }
 
-const diffAndGenerateResult = async () => {
+export const updateCommonMark = async () => {
   const { specs, version } = await getSpecs()
-  const markedSpecs = await getMarkedSpecs(version)
 
   specs.forEach(spec => {
-    const html = removeCustomClass(marked(spec.markdown, MT_MARKED_OPTIONS))
-    if (!htmlDiffer.isEqual(html, spec.html)) {
+    if (!passes(spec)) {
       spec.shouldFail = true
     }
   })
   fs.writeFileSync(path.join(import.meta.dirname, `./commonmark.${version}.json`), JSON.stringify(specs, null, 2) + '\n')
-  writeResult(version, specs, markedSpecs, 'commonmark')
-}
-
-if (import.meta.main) {
-  await diffAndGenerateResult()
+  writeResult(version, specs, 'commonmark')
 }

@@ -4,6 +4,7 @@
     "includes": [
       "**/*.{js,ts,vue}",
       "!!test/unit/coverage",
+      "!!test/e2e/test-results",
       "!src/renderer/assets/symbolIcon/index.js",
       "!src/muya/lib/assets/libs/*.js",
       "!!src/muya/dist"

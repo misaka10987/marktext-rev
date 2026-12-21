@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest'
 import { isEqualAccelerator } from 'common/keybinding'
 
 const characterKeys = [

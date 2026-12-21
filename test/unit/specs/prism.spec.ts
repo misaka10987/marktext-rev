@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest'
 import Prism, { loadLanguage } from '../../../src/muya/lib/prism'
 
 describe('Prism grammars', () => {

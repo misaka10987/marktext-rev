@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest'
 import { inflateSync } from 'zlib'
 import Diagram from 'muya/lib/parser/render/plantuml'
 

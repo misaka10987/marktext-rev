@@ -67,7 +67,7 @@
 
 - [x] 将 Electron 的 Vite 构建入口、环境变量和 Prism 插件迁至 `.mts`，同步更新 npm 脚本。Node.js 24 直接执行 `.electron-vue/build.mts`。
 - [x] 将 Vitest、Playwright、规范测试及渲染进程和 Muya 的配置模块纳入类型检查。保留 Vetur 的 JS 入口和原生 JSON、YAML 配置格式。
-- [ ] 修复 `bun run test:specs` 的远端版本选择。CommonMark 0.31 的规范与 marked 对照文件地址均返回 404。本次使用仓库内 652 个 CommonMark 和 24 个 GFM 样例，固定邮箱编码随机选择后，配置迁移前后输出一致。
+- [x] 解决 CommonMark 0.31 下载地址返回 404 的问题。`bun run test:specs` 离线核对已提交的样例，遇到差异返回非零状态。`bun run update:specs` 单独下载 CommonMark 0.30 和 GFM 扩展样例，用当前安装的 marked 生成对照报告。更新会写入样例和报告，提交前需审阅差异。
 
 ## 4. 迁移渲染进程和 Vue 组件
 
@@ -120,8 +120,17 @@
 
 - [ ] 随业务模块迁移对应单测，最后清点遗漏。分别评估 E2E、规范测试、构建脚本及工具是否转为 TS 或用 JSDoc 配合 `checkJs` 检查，记录保留 JS 的路径和原因。
 - [ ] 清理临时声明和类型抑制，核对各目录的 `jsconfig.json` 与根配置。为保留的 Muya JS 提供独立类型边界后，再关闭应用业务配置的 `allowJs`，必要时为脚本单独配置检查。
-- [ ] 在 CI 中阻止新增未经检查的业务 JS 和 Vue 脚本。排除生成物和原样引入的第三方库，保留明确的例外清单。
+- [x] 在 CI 中阻止新增未经检查的业务 JS 和 Vue 脚本。排除生成物和原样引入的第三方库，保留明确的例外清单。
 - [ ] 完成标准为应用业务代码、编辑器接入层和相关单测全部纳入严格检查（暂不包括 Muya 内部实现），Vue 脚本与模板检查通过，lint、单测、规范测试、E2E、应用与 Muya 构建全部通过。
+
+### 第六阶段第一批
+
+- [x] 将剩余 11 个单测文件、Markdown 测试辅助模块及规范检查和报告脚本迁入 TS。`test/unit/` 和 `test/specs/` 无剩余 JS。为缺少声明的 `@markedjs/html-differ` 补充一个最小声明，包提供类型后移除。
+- [x] 删除主进程和渲染进程各自的旧 jsconfig，Vetur 使用根 tsconfig。CI 已运行的 `bun run typecheck` 先检查文件清单和 Vue 脚本，再运行 vue-tsc。例外逐文件列在 `.electron-vue/check-types.mts`，迁移后必须删除对应项。Muya 内部与生成的覆盖率目录不参与清单检查。
+- [ ] 按模块迁移剩余 22 个渲染进程业务 JS，包含 commands 7 个、contextMenu 10 个、node 2 个和 spellchecker 3 个。另保留生成的 `assets/symbolIcon/index.js`。在这些模块和 Muya 的类型边界就绪前保留 allowJs。
+- [ ] 下一批迁移 `test/e2e/` 的 4 个 JS，复用 Playwright 类型。安装、打包钩子和工具脚本（`.electron-vue/` 4 个、`tools/` 3 个）需兼容直接由 Node 或打包器执行，优先用独立 checkJs 配置验证。保留 Vetur 规定的 JS 入口。
+- [ ] 单独评估规范差异。用同一比较器分别运行 main（0ecf6a7）和本批代码，CommonMark 通过 544/652，GFM 通过 23/24，失败编号完全相同。旧报告的零失败与实测不符。未改动解析器或覆盖样例。在线更新在临时目录验证成功，当前 GFM 页面提取到 28 个样例，仓库保留 24 个。
+- 本批类型检查、lint 和 572 项单测通过。用临时文件验证检查能拒绝新增 JS、未声明 TS 的 Vue 普通脚本及 script setup。规范检查仍失败。
 
 ## 每批提交前
 

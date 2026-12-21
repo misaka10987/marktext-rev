@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'vitest'
 import { Lexer } from '../../../src/muya/lib/parser/marked'
 
-const parseMarkdown = markdown => {
+const parseMarkdown = (markdown: string) => {
   const lexer = new Lexer({
     disableInline: true,
     footnote: true
@@ -8,21 +9,7 @@ const parseMarkdown = markdown => {
   return lexer.lex(markdown)
 }
 
-const convertToken = token => {
-  const obj = {}
-  for (const key of Object.keys(token)) {
-    obj[key] = token[key]
-  }
-  return obj
-}
-
-const convertTokens = tokenList => {
-  const tokens = []
-  for (const token of tokenList) {
-    tokens.push(convertToken(token))
-  }
-  return tokens
-}
+const convertTokens = (tokens: Record<string, unknown>[]) => tokens.map(token => ({ ...token }))
 
 // ----------------------------------------------------------------------------
 

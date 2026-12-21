@@ -1,21 +1,7 @@
-import ContentState from '../../../src/muya/lib/contentState'
-import EventCenter from '../../../src/muya/lib/eventHandler/event'
-import ExportMarkdown from '../../../src/muya/lib/utils/exportMarkdown'
-import { MUYA_DEFAULT_OPTION } from '../../../src/muya/lib/config'
+import { describe, expect, it } from 'vitest'
+import { roundTrip, type Indentation } from '../markdownParser'
 
-const createMuyaContext = listIdentation => {
-  const ctx = {}
-  ctx.options = Object.assign({}, MUYA_DEFAULT_OPTION, { listIdentation })
-  ctx.eventCenter = new EventCenter()
-  ctx.contentState = new ContentState(ctx, ctx.options)
-  return ctx
-}
-
-// ----------------------------------------------------------------------------
-// Muya parser (Markdown to HTML to Markdown)
-//
-
-const verifyMarkdown = (expectedMarkdown, listIdentation, markdown = '') => {
+const verifyMarkdown = (expectedMarkdown: string, listIndentation: Indentation, markdown = '') => {
   if (!markdown) {
     markdown = `start
 
@@ -44,11 +30,7 @@ sep
 `
   }
 
-  const ctx = createMuyaContext(listIdentation)
-  ctx.contentState.importMarkdown(markdown)
-
-  const blocks = ctx.contentState.getBlocks()
-  const exportedMarkdown = new ExportMarkdown(blocks, listIdentation).generate()
+  const exportedMarkdown = roundTrip(markdown, { listIndentation })
   expect(exportedMarkdown).to.equal(expectedMarkdown)
 }
 

@@ -1,4 +1,20 @@
-export const removeCustomClass = html => {
+import { HtmlDiffer } from '@markedjs/html-differ'
+import marked from '../../src/muya/lib/parser/marked/index.js'
+import { MT_MARKED_OPTIONS } from './config'
+
+export interface Example {
+  section: string
+  example: number
+  markdown: string
+  html: string
+  shouldFail?: boolean
+}
+
+export const differ = new HtmlDiffer({ ignoreSelfClosingSlash: true, ignoreAttributes: ['id', 'class'] })
+export const passes = ({ markdown, html }: Example) =>
+  differ.isEqual(removeCustomClass(marked(markdown, MT_MARKED_OPTIONS)), html)
+
+export const removeCustomClass = (html: string) => {
   const customClass = ['indented-code-block', 'fenced-code-block', 'task-list-item']
   customClass.forEach(className => {
     if (html.indexOf(className) > -1) {
@@ -11,7 +27,7 @@ export const removeCustomClass = html => {
   return html
 }
 
-export const padding = (str, len, marker = ' ') => {
+export const padding = (str: string, len: number, marker = ' ') => {
   const spaceLen = len - str.length
   let preLen = 0
   let postLen = 0

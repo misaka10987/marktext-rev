@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest'
 import { getEncodingName } from 'common/encoding'
 import { hasMarkdownExtension, isChildOfDirectory } from 'common/filesystem/paths'
 import EnvPaths from 'common/envPaths'

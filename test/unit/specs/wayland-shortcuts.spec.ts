@@ -1,7 +1,7 @@
 import { EventEmitter } from 'events'
 import { afterEach, expect, it, vi } from 'vitest'
 import { registerEditorShortcuts } from '@/util/editorShortcuts'
-import Keybindings, { parseMenu } from '../../../src/main/keyboard/shortcutHandler'
+import Keybindings, { parseMenu, type MenuTemplate } from '../../../src/main/keyboard/shortcutHandler'
 import { keyboardLayoutMonitor } from '../../../src/main/keyboard'
 import linux from '../../../src/main/keyboard/keybindingsLinux'
 
@@ -22,15 +22,15 @@ const setup = () => {
   const target = new EventTarget()
   const ipc = new EventEmitter()
   const contents = Object.assign(new EventEmitter(), { mainFrame: {}, ipc: new EventEmitter() })
-  contents.send = (channel, ...args) => ipc.emit(channel, {}, ...args)
-  ipc.send = (channel, index) => contents.ipc.emit(channel, { senderFrame: contents.mainFrame }, index)
-  registerEditorShortcuts(ipc, target)
-  const menu = [linux.get('file.save'), linux.get('format.strong'), 'Alt+Shift+J', 'F3', 'Ctrl+Tab', 'Ctrl+I']
+  Object.assign(contents, { send: (channel: string, ...args: unknown[]) => ipc.emit(channel, {}, ...args) })
+  Object.assign(ipc, { send: (channel: string, index: number) => contents.ipc.emit(channel, { senderFrame: contents.mainFrame }, index) })
+  registerEditorShortcuts(ipc as Electron.IpcRenderer, target as Window)
+  const menu: (MenuTemplate & { click: ReturnType<typeof vi.fn> })[] = [linux.get('file.save'), linux.get('format.strong'), 'Alt+Shift+J', 'F3', 'Ctrl+Tab', 'Ctrl+I']
     .map(accelerator => ({ accelerator, click: vi.fn() }))
   menu[5].id = 'disabled'
-  Keybindings.prototype.registerKeyHandlers({ webContents: contents }, parseMenu(menu))
+  Keybindings.prototype.registerKeyHandlers({ webContents: contents } as Electron.BrowserWindow, parseMenu(menu) ?? [])
   contents.emit('did-finish-load')
-  const press = (key, code, options = {}) => {
+  const press = (key: string, code: string, options: KeyboardEventInit = {}) => {
     const event = new KeyboardEvent('keydown', { cancelable: true, ctrlKey: true, key, code, ...options })
     target.dispatchEvent(event)
     return event.defaultPrevented
@@ -52,7 +52,7 @@ it.skipIf(process.platform !== 'linux')('dispatches menu and custom shortcuts on
   press('i', 'KeyI')
   expect(menu.map(item => item.click.mock.calls.length)).toEqual([1, 1, 1, 1, 1, 0])
   contents.emit('destroyed')
-  expect(keyboardLayoutMonitor.removeListener).toHaveBeenCalledWith(keyboardLayoutMonitor.addListener.mock.calls[0][0])
+  expect(keyboardLayoutMonitor.removeListener).toHaveBeenCalledWith(vi.mocked(keyboardLayoutMonitor.addListener).mock.calls[0][0])
 })
 
 it.skipIf(process.platform !== 'linux')('leaves composition and direct punctuation alone after shortcuts', () => {
@@ -71,8 +71,8 @@ it.skipIf(process.platform !== 'linux')('leaves composition and direct punctuati
 it('keeps main-process registration on X11', () => {
   vi.stubEnv('XDG_SESSION_TYPE', 'x11')
   const contents = new EventEmitter()
-  const item = { accelerator: 'Ctrl+B', click: vi.fn() }
-  Keybindings.prototype.registerKeyHandlers({ webContents: contents }, parseMenu([item]))
+  const item: MenuTemplate = { accelerator: 'Ctrl+B', click: vi.fn() }
+  Keybindings.prototype.registerKeyHandlers({ webContents: contents } as Electron.BrowserWindow, parseMenu([item]) ?? [])
   expect(item.registerAccelerator).toBeUndefined()
   expect(contents.listenerCount('before-input-event')).toBe(1)
 })

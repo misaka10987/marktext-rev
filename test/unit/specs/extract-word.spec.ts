@@ -1,4 +1,4 @@
-import { vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { SpellChecker } from '../../../src/renderer/spellchecker/index.js'
 
 // extractWord is pure. The native spellchecker is compiled for Electron, not Node.
@@ -9,25 +9,18 @@ const basicText = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusc
 const basicMdText = '**Lorem** ipsum ~~dolor~~ sit <sub>amet</sub>, ----- **** **虥諰諨** consectetur adipiscing elit.'
 const nonAscii = '虥諰 鯦鯢鯡 媓幁惁 墏, 邆錉霋 鱐鱍鱕 銪 鈌鈅, 韎餀 骱 噮噦噞 虥諰諨 樆樦潏 蝺 嬔嬚嬞 脬舑莕 騩鰒...'
 
-const buildResult = (left, right, word) => {
+const buildResult = (left: number, right: number, word: string) => {
   return { left, right, word }
 }
 
-const test = (text, offset, expectedWord) => {
-  const wordInfo = SpellChecker.extractWord(text, offset)
-  if (expectedWord !== wordInfo && (
-    expectedWord.left !== wordInfo.left ||
-    expectedWord.right !== wordInfo.right ||
-    expectedWord.word !== wordInfo.word
-  )) {
-    // NOTE: Always invalid.
-    expect(expectedWord).to.equal(wordInfo)
-  }
+const test = (text: string, offset: number, expectedWord: ReturnType<typeof buildResult> | null) => {
+  expect(SpellChecker.extractWord(text, offset)).toEqual(expectedWord)
 }
 
 describe('Test extractWord', () => {
   it('Basic - Invalid text', () => {
-    test(null, 0, null)
+    // @ts-expect-error Invalid input from untyped callers.
+    expect(SpellChecker.extractWord(null, 0)).toBeNull()
   })
   it('Basic - Empty text', () => {
     test('', 0, null)
@@ -36,7 +29,8 @@ describe('Test extractWord', () => {
     test(basicCheck, -182, buildResult(0, 5, 'Lorem'))
   })
   it('Basic - Invalid offset 2', () => {
-    test(basicCheck, undefined, null)
+    // @ts-expect-error Missing offset from untyped callers.
+    expect(SpellChecker.extractWord(basicCheck, undefined)).toBeNull()
   })
   it('Basic - Invalid offset 3', () => {
     test(basicCheck, 478343, buildResult(12, 17, 'dolor'))

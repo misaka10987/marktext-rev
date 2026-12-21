@@ -1,14 +1,17 @@
+import { describe, expect, it } from 'vitest'
 import searchCtrl from '../../../src/muya/lib/contentState/searchCtrl'
 
-class State {}
+class State {
+  blocks = [{ key: 'p', text: 'a1 a2', children: [] }]
+  searchMatches = {}
+  setCursorToHighlight () {}
+  declare search: (pattern: string, options: { isRegexp: boolean }) => { start: number }[]
+}
 searchCtrl(State)
 
 describe('Editor regular expression search', () => {
-  const search = pattern => {
+  const search = (pattern: string) => {
     const state = new State()
-    state.blocks = [{ key: 'p', text: 'a1 a2', children: [] }]
-    state.searchMatches = {}
-    state.setCursorToHighlight = () => {}
     return state.search(pattern, { isRegexp: true })
   }
 
