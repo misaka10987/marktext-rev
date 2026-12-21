@@ -9,7 +9,7 @@
 
 ## Screenshot
 
-![](docs/marktext.png?raw=true)
+![](docs/public/media/marktext.png?raw=true)
 
 ## Features
 
@@ -24,10 +24,10 @@
 
 ## Development
 
-If you wish to build MarkText yourself, please check out our [build instructions](docs/dev/BUILD.md).
+If you wish to build MarkText yourself, please check out our [build instructions](note/BUILD.md).
 
 - [User documentation](docs/README.md)
-- [Developer documentation](docs/dev/README.md)
+- [Developer documentation](note/README.md)
 
 If you have any questions regarding MarkText, you are welcome to write an issue. When doing so please use the default format found when opening an issue. Of course, if you submit a PR directly, it will be greatly appreciated.
 
