@@ -68,19 +68,8 @@
           :searchResult="item"
         ></search-result-item>
       </div>
-      <div class="empty" v-else>
-        <div class="no-data">
-          <svg :viewBox="EmptyIcon.viewBox" aria-hidden="true">
-            <use :xlink:href="EmptyIcon.url" />
-          </svg>
-          <button
-            class="button-primary"
-            v-if="showNoFolderOpenedMessage"
-            @click="openFolder"
-          >
-            Open Folder
-          </button>
-        </div>
+      <div class="empty" v-else-if="showNoFolderOpenedMessage">
+        <button class="button-primary" @click="openFolder">Open Folder</button>
       </div>
     </div>
 </template>
@@ -92,7 +81,6 @@ import bus from '../../bus'
 import log from 'electron-log/node'
 import SearchResultItem from './searchResultItem.vue'
 import RipgrepDirectorySearcher from '../../node/ripgrepSearcher'
-import EmptyIcon from '@/assets/icons/undraw_empty.svg'
 import FindCaseIcon from '@/assets/icons/searchIcons/iconCase.svg'
 import FindWordIcon from '@/assets/icons/searchIcons/iconWord.svg'
 import FindRegexIcon from '@/assets/icons/searchIcons/iconRegex.svg'
@@ -109,7 +97,6 @@ export default defineComponent({
       showSearchCancelAreaTimer: null as number | null,
       searcherCancelCallback: null as (() => void) | null,
       ripgrepDirectorySearcher: new RipgrepDirectorySearcher(),
-      EmptyIcon,
       FindCaseIcon,
       FindWordIcon,
       FindRegexIcon,
@@ -422,19 +409,6 @@ export default defineComponent({
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    padding-bottom: 100px;
-    & .no-data {
-      display: flex;
-      align-items: center;
-      flex-direction: column;
-    }
-    & .no-data svg {
-      fill: var(--themeColor);
-      width: 120px;
-    }
-    & .no-data .button-primary {
-      display: block;
-      margin-top: 20px;
-    }
+    align-items: center;
   }
 </style>

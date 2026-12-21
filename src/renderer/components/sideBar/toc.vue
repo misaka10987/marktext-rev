@@ -13,11 +13,6 @@
       :expand-on-click-node="false"
       :indent="10"
     ></el-tree>
-    <div class="no-data" v-else>
-      <svg aria-hidden="true" :viewBox="EmptyIcon.viewBox">
-        <use :xlink:href="EmptyIcon.url"></use>
-      </svg>
-    </div>
   </div>
 </template>
 
@@ -25,12 +20,10 @@
 import { defineComponent } from 'vue'
 import { mapState } from '@/store/mapState'
 import bus from '../../bus'
-import EmptyIcon from '@/assets/icons/undraw_toc_empty.svg'
 
 export default defineComponent({
   data () {
     return {
-      EmptyIcon,
       defaultProps: {
         children: 'children',
         label: 'label'
@@ -83,18 +76,6 @@ export default defineComponent({
       font-size: 14px;
       margin-bottom: 15px;
       cursor: pointer;
-    }
-    & .no-data {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-around;
-      padding-bottom: 50px;
-      & svg {
-        width: 120px;
-        fill: var(--themeColor);
-      }
     }
   }
   .side-bar-toc-overflow {
