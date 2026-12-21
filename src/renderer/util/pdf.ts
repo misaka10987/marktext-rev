@@ -1,13 +1,13 @@
 import fs from 'fs'
 import path from 'path'
-import Slugger from 'muya/lib/parser/marked/slugger'
 import { isFile } from 'common/filesystem'
-import { escapeHTML, unescapeHTML } from 'muya/lib/utils'
+import { createSlugger, escapeHTML, unescapeHTML } from '../editor/markdown'
 import academicTheme from '@/assets/themes/export/academic.theme.css?inline'
 import liberTheme from '@/assets/themes/export/liber.theme.css?inline'
 import { cloneObj } from '../util'
 import { sanitize, EXPORT_DOMPURIFY_CONFIG } from '../util/dompurify'
 
+import type { PageDecoration } from '../editor/contracts'
 import type { Heading } from './listToTree'
 
 export interface ExportStyle extends TocOptions {
@@ -32,7 +32,6 @@ export interface ExportStyle extends TocOptions {
   theme?: string | null
   headerFooterFontSize?: number
 }
-interface PageDecoration { type: number, left: string, center: string, right: string }
 interface TocOptions {
   tocIncludeTopHeading?: boolean
   tocTitle?: string
@@ -119,7 +118,7 @@ export const getCssForOptions = (options: ExportStyle) => {
   return unescapeHTML(sanitize(escapeHTML(output), EXPORT_DOMPURIFY_CONFIG))
 }
 
-const generateHtmlToc = (tocList: Heading[], slugger: Slugger, currentLevel: number, options: TocOptions): string => {
+const generateHtmlToc = (tocList: Heading[], slugger: ReturnType<typeof createSlugger>, currentLevel: number, options: TocOptions): string => {
   if (!tocList || tocList.length === 0) {
     return ''
   }
@@ -149,7 +148,7 @@ const generateHtmlToc = (tocList: Heading[], slugger: Slugger, currentLevel: num
 
 export const getHtmlToc = (toc: Heading[], options: TocOptions = {}) => {
   const list = cloneObj(toc)
-  const slugger = new Slugger()
+  const slugger = createSlugger()
   const tocList = generateHtmlToc(list, slugger, 0, options)
   if (!tocList) {
     return ''

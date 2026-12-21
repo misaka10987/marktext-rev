@@ -1,16 +1,9 @@
+import type { SearchOptions } from '../editor/contracts'
 import Vue from 'vue'
 import type { Command } from '../store/commandCenter'
 import type { DocumentState } from '../store/help'
 
 export type LoadedFile = Pick<DocumentState, 'id' | 'markdown' | 'cursor'>
-
-export interface SearchOptions {
-  isSingle?: boolean
-  isCaseSensitive?: boolean
-  isWholeWord?: boolean
-  isRegexp?: boolean
-  selectHighlight?: boolean
-}
 
 export interface ImageAction { id: string, result: string, alt: string }
 
@@ -84,3 +77,15 @@ interface EventBus {
 
 const bus: EventBus = new Vue()
 export default bus
+
+// Pair every subscription with the same callback when a view is unmounted.
+export function subscribe (register: (on: EventBus['$on']) => void): () => void {
+  const cleanup: (() => void)[] = []
+  register((event, handler) => {
+    bus.$on(event, handler)
+    cleanup.push(() => bus.$off(event, handler))
+  })
+  return () => {
+    for (const off of cleanup.splice(0)) off()
+  }
+}

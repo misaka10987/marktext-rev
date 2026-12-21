@@ -4,9 +4,8 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import icons from 'muya/lib/ui/fileIcons'
-
-const fileIcons = icons as typeof icons & { getClassByName: (name: string) => string | null }
+import fileIcons from '@marktext/file-icons'
+import '@marktext/file-icons/build/index.css'
 
 export default defineComponent({
   props: {
@@ -18,13 +17,9 @@ export default defineComponent({
   },
   computed: {
     className () {
-      let classNames = fileIcons.getClassByName(this.name ? this.name : 'mock.md')
+      const icon = fileIcons.matchName(this.name || 'mock.md') || fileIcons.matchName('mock.md')
 
-      if (!classNames) {
-        // Use fallback icon when the icon is unknown.
-        classNames = fileIcons.getClassByName('mock.md')
-      }
-      return (classNames || '').split(/\s/)
+      return (icon?.getClass(0, false) || '').split(/\s/)
     }
   }
 })

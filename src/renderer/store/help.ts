@@ -1,3 +1,4 @@
+import type { EditorHistory, EditorWordCount, EditorSearchMatches } from '../editor/contracts'
 import { getUniqueId, cloneObj } from '../util'
 import type { MarkdownOptions, LineEnding } from 'common/markdown'
 import type { OpenOptions } from 'common/ipc'
@@ -22,9 +23,9 @@ export interface DocumentState extends DocumentData {
   id: string
   isSaved: boolean
   cursor: OpenOptions['cursor'] | null
-  history: { stack: unknown[], index: number }
-  wordCount: { paragraph: number, word: number, character: number, all: number }
-  searchMatches: { index: number, matches: unknown[], value: string }
+  history: EditorHistory
+  wordCount: EditorWordCount
+  searchMatches: EditorSearchMatches
   notifications: TabNotification[]
 }
 
