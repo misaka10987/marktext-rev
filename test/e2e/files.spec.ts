@@ -329,3 +329,33 @@ test('Table row and column menus hide list markers', async () => {
     }
   })
 })
+
+test('Right-clicking a file tab builds a native menu for the owning window', async () => {
+  const pathname = test.info().outputPath('context-menu.md')
+  await writeFile(pathname, 'Menu test\n')
+  await withEditor(async (app, page) => {
+    const first = test.info().outputPath('first.md')
+    await writeFile(first, 'First file')
+    await app.evaluate(({ BrowserWindow, ipcMain }, file) => {
+      ipcMain.emit('app-open-file-by-id', BrowserWindow.getAllWindows()[0].id, file)
+    }, first)
+    await expect(page.locator('[contenteditable=true]').first()).toContainText('First file')
+    const result = await app.evaluateHandle(({ BrowserWindow, Menu, ipcMain }, file) => {
+      const win = BrowserWindow.getAllWindows()[0]
+      ipcMain.emit('app-open-file-by-id', win.id, file)
+      const snapshot: { owner?: boolean, copyPath?: boolean, close?: string } = {}
+      // Inspect real Electron items without opening a blocking OS menu.
+      const popup = Menu.prototype.popup
+      Menu.prototype.popup = function (options) {
+        Menu.prototype.popup = popup
+        snapshot.owner = options?.window === win
+        snapshot.copyPath = this.getMenuItemById('copyPath')?.enabled
+        snapshot.close = this.getMenuItemById('closeThisTab')?.label
+      }
+      return snapshot
+    }, pathname)
+    const tab = page.locator('.tabs-container li.active').filter({ hasText: 'context-menu.md' })
+    await tab.click({ button: 'right' })
+    await expect.poll(() => result.jsonValue()).toEqual({ owner: true, copyPath: true, close: 'Close' })
+  })
+})
