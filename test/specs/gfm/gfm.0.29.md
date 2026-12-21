@@ -1,3 +1,5 @@
+> Historical report. The old runner treated a Promise as a passing result. Run `bun run test:specs` for current results.
+
 ## Test Result
 
 Total test 24 examples, and failed 0 examples:

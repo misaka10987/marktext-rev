@@ -482,17 +482,17 @@ export default defineComponent({
                     // wordRange := replace this range with the replacement
                     if (this.editor === editor) editor.replaceWord(selection, wordRange, replacement)
                   }
-                  showContextMenu(event, selection, this.spellchecker, word, wordSuggestions, replaceCallback)
+                  showContextMenu(event, selection, this.spellchecker, word, { suggestions: wordSuggestions, replace: replaceCallback })
                 })
             } else {
-              showContextMenu(event, selection, this.spellchecker, word, null, null)
+              showContextMenu(event, selection, this.spellchecker, word)
             }
             return
           }
         }
 
         // No word selected or fallback
-        showContextMenu(event, selection, isEnabled ? this.spellchecker : null, '', null, null)
+        showContextMenu(event, selection, isEnabled ? this.spellchecker : null, '')
       })
 
       document.addEventListener('keyup', this.keyup)
