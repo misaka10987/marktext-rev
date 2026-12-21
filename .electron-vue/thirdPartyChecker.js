@@ -7,6 +7,9 @@ const getLicenses = (rootDir, callback) => {
   // Vite bundles these devDependencies into the renderer. Include their full
   // dependency trees in the license scan without shipping them twice.
   const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'))
+  // license-checker treats private packages as UNLICENSED even when they declare MIT.
+  // Let it read the declared license on this temporary copy of the root manifest.
+  delete pkg.private
   for (const name of ['mermaid', 'vega', 'vega-embed', 'vega-lite']) {
     pkg.dependencies[name] = pkg.devDependencies[name]
   }
