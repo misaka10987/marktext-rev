@@ -59,8 +59,11 @@ export const getCssForOptions = (options: ExportStyle) => {
       margin: ${pageMarginTop}mm ${pageMarginRight}mm ${pageMarginBottom}mm ${pageMarginLeft}mm;}`
   }
 
-  // Font options
+  // Document background and font options
   output += '.markdown-body{'
+  if (isPrintable) {
+    output += 'background-color:var(--export-page-background, #fff);'
+  }
   if (fontFamily) {
     output += `font-family:"${fontFamily}",${FALLBACK_FONT_FAMILIES};`
     output = `.hf-container{font-family:"${fontFamily}",${FALLBACK_FONT_FAMILIES};}${output}`

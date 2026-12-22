@@ -12,6 +12,8 @@ body article.print-container {
 @media print {
   /* Set all settings like margin with @page or Electron settings. */
   @page {
+    /* Keep the Electron window background out of the page margins. */
+    background-color: var(--export-page-background, #fff);
     margin: 15mm 20mm 15mm 20mm;
   }
 
@@ -25,7 +27,7 @@ body article.print-container {
     width: 100% !important;
     display: block !important;
     height: auto !important;
-    background: #ffffff !important;
+    background: var(--export-page-background, #fff) !important;
     overflow: hidden;
   }
 
@@ -41,8 +43,7 @@ body article.print-container {
 
   body article.print-container {
     display: block;
-  }
-  body article.print-container {
+    background-color: var(--export-page-background, #fff);
     height: 100%;
   }
   body article.markdown-body {
