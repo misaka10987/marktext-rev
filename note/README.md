@@ -10,3 +10,4 @@ Developer documentation for MarkText. Architecture, release procedures, and inte
 - [Prepare a hotfix](RELEASE_HOTFIX.md)
 - [Internal documentation](code/README.md)
 - [Muya ecosystem research](MUYA-ECOSYSTEM.md)
+- [Experimental source-first editor](EXPERIMENTAL-EDITOR.md)
