@@ -19,7 +19,6 @@ import flowchartIcon from '../../assets/pngicon/flowchart/2.png'
 import sequenceIcon from '../../assets/pngicon/sequence/2.png'
 import plantumlIcon from '../../assets/pngicon/plantuml/2.png'
 import mermaidIcon from '../../assets/pngicon/mermaid/2.png'
-import vegaIcon from '../../assets/pngicon/chart/2.png'
 import { isOsx } from '../../config'
 
 const COMMAND_KEY = isOsx ? '⌘' : 'Ctrl'
@@ -141,11 +140,6 @@ export const quickInsertObj = {
     icon: todoListIcon
   }],
   diagram: [{
-    title: 'Vega Chart',
-    subTitle: 'Render flow chart by vega-lite.js.',
-    label: 'vega-lite',
-    icon: vegaIcon
-  }, {
     title: 'Flow Chart',
     subTitle: 'Render flow chart by flowchart.js.',
     label: 'flowchart',

@@ -4,7 +4,6 @@ const FUNCTION_TYPE_LANG = {
   mermaid: 'yaml',
   sequence: 'yaml',
   plantuml: 'yaml',
-  'vega-lite': 'yaml',
   html: 'markup'
 }
 

@@ -11,3 +11,4 @@ Developer documentation for MarkText. Architecture, release procedures, and inte
 - [Internal documentation](code/README.md)
 - [Muya ecosystem research](MUYA-ECOSYSTEM.md)
 - [Experimental source-first editor](EXPERIMENTAL-EDITOR.md)
+- [TypeScript migration notes](TYPESCRIPT.md)

@@ -24,7 +24,7 @@
 
 ##### 2. div
 
-used for preview `block math`, `mermaid`, `flowchart`, `vega-lite`, `sequence`, `plantuml` and `html block`.
+used for preview `block math`, `mermaid`, `flowchart`, `sequence`, `plantuml` and `html block`.
 
 - functionType
 
@@ -34,7 +34,6 @@ used for preview `block math`, `mermaid`, `flowchart`, `vega-lite`, `sequence`, 
 
   - flowchart
 
-  - vega-lite
 
   - sequence
 
@@ -44,7 +43,7 @@ used for preview `block math`, `mermaid`, `flowchart`, `vega-lite`, `sequence`, 
 
 ##### 3. figure
 
-The container block of `table`, `html`, `block math`, `mermaid`,`flowchart`,`vega-lite`,`sequence`,`plantuml`.
+The container block of `table`, `html`, `block math`, `mermaid`,`flowchart`,`sequence`,`plantuml`.
 
 - functionType
 
@@ -60,7 +59,6 @@ The container block of `table`, `html`, `block math`, `mermaid`,`flowchart`,`veg
 
   - flowchart
 
-  - vega-lite
 
   - sequence
 
@@ -68,7 +66,7 @@ The container block of `table`, `html`, `block math`, `mermaid`,`flowchart`,`veg
 
 ##### 4. pre
 
-Used for `html`,`block math`,`mermaid`,`flowchart`,`vega-lite`,`sequence`, `plantuml`, `code block`.
+Used for `html`,`block math`,`mermaid`,`flowchart`,`sequence`, `plantuml`, `code block`.
 
 - functionType
 
@@ -80,7 +78,6 @@ Used for `html`,`block math`,`mermaid`,`flowchart`,`vega-lite`,`sequence`, `plan
 
   - flowchart
 
-  - vega-lite
 
   - sequence
 

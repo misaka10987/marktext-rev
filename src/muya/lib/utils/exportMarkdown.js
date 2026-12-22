@@ -87,8 +87,7 @@ class ExportMarkdown {
             case 'mermaid':
             case 'flowchart':
             case 'sequence':
-            case 'plantuml':
-            case 'vega-lite': {
+            case 'plantuml': {
               result.push(this.normalizeContainer(block, indent))
               break
             }
@@ -248,7 +247,7 @@ class ExportMarkdown {
     return result.join('')
   }
 
-  // `mermaid` `flowchart` `sequence` `plantuml` `vega-lite`
+  // `mermaid` `flowchart` `sequence` `plantuml`
   normalizeContainer (block, indent) {
     const result = []
     const diagramType = block.children[0].functionType

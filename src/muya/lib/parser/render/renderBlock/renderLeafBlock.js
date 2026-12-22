@@ -192,8 +192,7 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
       }
       case 'flowchart':
       case 'sequence':
-      case 'plantuml':
-      case 'vega-lite': {
+      case 'plantuml': {
         selector += `.${CLASS_OR_ID.AG_CONTAINER_PREVIEW}`
         Object.assign(data.attrs, { spellcheck: 'false' })
         if (code === '') {
