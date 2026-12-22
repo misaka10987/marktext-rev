@@ -10,9 +10,7 @@ const getLicenses = (rootDir, callback) => {
   // license-checker treats private packages as UNLICENSED even when they declare MIT.
   // Let it read the declared license on this temporary copy of the root manifest.
   delete pkg.private
-  for (const name of ['mermaid', 'vega', 'vega-embed', 'vega-lite']) {
-    pkg.dependencies[name] = pkg.devDependencies[name]
-  }
+  pkg.dependencies.mermaid = pkg.devDependencies.mermaid
   const scanDir = fs.mkdtempSync(path.join(os.tmpdir(), 'marktext-licenses-'))
   fs.writeFileSync(path.join(scanDir, 'package.json'), JSON.stringify(pkg))
   fs.symlinkSync(path.join(rootDir, 'node_modules'), path.join(scanDir, 'node_modules'), 'junction')

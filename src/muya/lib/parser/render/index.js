@@ -1,4 +1,4 @@
-import loadRenderer from '../../renderers'
+import loadRenderer, { drawDiagram } from '../../renderers'
 import { CLASS_OR_ID, PREVIEW_DOMPURIFY_CONFIG } from '../../config'
 import { conflict, mixins, camelToSnake, sanitize } from '../../utils'
 import { patch, toVNode, toHTML, h } from './snabbdom'
@@ -125,50 +125,18 @@ class StateRender {
 
   async renderDiagram () {
     const cache = this.diagramCache
-    if (cache.size) {
-      const RENDER_MAP = {
-        flowchart: await loadRenderer('flowchart'),
-        sequence: await loadRenderer('sequence'),
-        plantuml: await loadRenderer('plantuml'),
-        'vega-lite': await loadRenderer('vega-lite')
+    this.diagramCache = new Map()
+    for (const [key, { code, functionType }] of cache) {
+      const target = document.querySelector(key)
+      if (!target) {
+        continue
       }
-
-      for (const [key, value] of cache.entries()) {
-        const target = document.querySelector(key)
-        if (!target) {
-          continue
-        }
-        const { code, functionType } = value
-        const render = RENDER_MAP[functionType]
-        const options = {}
-        if (functionType === 'sequence') {
-          Object.assign(options, { theme: this.muya.options.sequenceTheme })
-        } else if (functionType === 'vega-lite') {
-          Object.assign(options, {
-            actions: false,
-            tooltip: false,
-            renderer: 'svg',
-            theme: this.muya.options.vegaTheme
-          })
-        }
-        try {
-          if (functionType === 'flowchart' || functionType === 'sequence') {
-            const diagram = render.parse(code)
-            target.innerHTML = ''
-            diagram.drawSVG(target, options)
-          } else if (functionType === 'plantuml') {
-            const diagram = render.parse(code)
-            target.innerHTML = ''
-            diagram.insertImgElement(target)
-          } else if (functionType === 'vega-lite') {
-            await render(key, JSON.parse(code), options)
-          }
-        } catch {
-          target.innerHTML = `< Invalid ${functionType === 'flowchart' ? 'Flow Chart' : 'Sequence'} Codes >`
-          target.classList.add(CLASS_OR_ID.AG_MATH_ERROR)
-        }
+      try {
+        await drawDiagram(target, functionType, code, this.muya.options.sequenceTheme)
+      } catch {
+        target.innerHTML = '< Invalid Diagram >'
+        target.classList.add(CLASS_OR_ID.AG_MATH_ERROR)
       }
-      this.diagramCache.clear()
     }
   }
 

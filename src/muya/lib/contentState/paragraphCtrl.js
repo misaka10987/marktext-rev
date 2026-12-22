@@ -515,7 +515,6 @@ const paragraphCtrl = ContentState => {
       case 'sequence':
       case 'plantuml':
       case 'mermaid':
-      case 'vega-lite':
         this.insertContainerBlock(paraType, block)
         break
       case 'heading 1':
@@ -687,7 +686,7 @@ const paragraphCtrl = ContentState => {
       // if the cursor is not in one paragraph, just return
       return
     }
-    // if copied block has pre block: html, multiplemath, vega-light, mermaid, flowchart, sequence, plantuml...
+    // if copied block has pre block: html, multiplemath, mermaid, flowchart, sequence, plantuml...
     const copiedBlock = this.copyBlock(startOutmostBlock)
     this.insertAfter(copiedBlock, startOutmostBlock)
 
@@ -829,7 +828,7 @@ const paragraphCtrl = ContentState => {
       }
     }
     // Handler selectAll in code block. only select all the code block conent.
-    // `code block` here is Math, HTML, BLOCK CODE, Mermaid, vega-lite, flowchart, front-matter etc...
+    // `code block` here is Math, HTML, BLOCK CODE, Mermaid, flowchart, front-matter etc...
     if (startBlock.type === 'span' && startBlock.functionType === 'codeContent') {
       const { key } = startBlock
       this.cursor = {

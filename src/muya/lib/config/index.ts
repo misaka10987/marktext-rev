@@ -152,7 +152,6 @@ export const CLASS_OR_ID = Object.freeze(genUpper2LowerKeyHash([
   'AG_TASK_LIST_ITEM_CHECKBOX',
   'AG_TIGHT_LIST_ITEM',
   'AG_TOOL_BAR',
-  'AG_VEGA_LITE',
   'AG_WARN'
 ]))
 
@@ -266,7 +265,6 @@ export const MUYA_DEFAULT_OPTION = Object.freeze({
   frontmatterType: '-',
   sequenceTheme: 'hand', // hand or simple
   mermaidTheme: 'default', // dark / forest / default
-  vegaTheme: 'latimes', // excel / ggplot2 / quartz / vox / fivethirtyeight / dark / latimes
   hideQuickInsertHint: false,
   hideLinkPopup: false,
   autoCheck: false,

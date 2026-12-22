@@ -687,32 +687,11 @@ $$
 
 ## Diagrams
 
-MarkText support class, flow chart, gantt and sequence diagrams powered by flowchart.js, mermaid and Vega-Lite. [Code](#code) blocks with special language identifiers are used for diagrams.
+MarkText supports class, flowchart, Gantt and sequence diagrams using flowchart.js, Mermaid and PlantUML. [Code](#code) blocks with special language identifiers are used for diagrams.
 
 For example, this:
 
 <pre>
-## Vega-lite diagram
-
-Please see [introduction to Vega-Lite](https://vega.github.io/vega-lite/tutorials/getting_started.html) for details.
-
-```vega-lite
-{
-  "data": {
-    "values": [
-      {"a": "C", "b": 2}, {"a": "C", "b": 7}, {"a": "C", "b": 4},
-      {"a": "D", "b": 1}, {"a": "D", "b": 2}, {"a": "D", "b": 6},
-      {"a": "E", "b": 8}, {"a": "E", "b": 4}, {"a": "E", "b": 7}
-    ]
-  },
-  "mark": "point",
-  "encoding": {
-    "x": {"field": "a", "type": "nominal"},
-    "y": {"field": "b", "type": "quantitative"}
-  }
-}
-```
-
 ## Flowchart
 
 ```flowchart
