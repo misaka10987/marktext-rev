@@ -21,6 +21,9 @@ const withEditor = async (run: (app: ElectronApplication, page: Page) => Promise
   const { app, page } = await launchElectron()
   try {
     await run(app, page)
+    // Disk writes can finish before the renderer handles the save acknowledgement.
+    // Quitting in that gap opens a native save prompt and blocks app.close().
+    await expect(page.locator('.tabs-container li.unsaved')).toHaveCount(0)
   } catch (error) {
     // Avoid a save prompt for the temporary file masking the original assertion.
     if (!page.isClosed()) {
@@ -56,8 +59,6 @@ test('Open a Markdown file and save edits through the File menu', async () => {
       save.click(save, win)
     })
     await expect.poll(() => readFile(pathname, 'utf8')).toContain('updated')
-    // Wait for the save acknowledgement before quitting, avoiding a native prompt.
-    await expect(tab).not.toHaveClass(/unsaved/)
   })
 })
 

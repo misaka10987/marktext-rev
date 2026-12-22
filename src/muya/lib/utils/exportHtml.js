@@ -2,7 +2,7 @@ import marked from '../parser/marked'
 import Prism from 'prismjs'
 import katex from 'katex'
 import 'katex/dist/contrib/mhchem.min.js'
-import loadRenderer from '../renderers'
+import loadRenderer, { drawDiagram } from '../renderers'
 import githubMarkdownCss from 'github-markdown-css/github-markdown.css?inline'
 import exportStyle from '../assets/styles/exportStyle.css?inline'
 import highlightCss from 'prismjs/themes/prism.css?inline'
@@ -17,13 +17,8 @@ export const getSanitizeHtml = (markdown, options) => {
   return sanitize(html, EXPORT_DOMPURIFY_CONFIG, false)
 }
 
-const DIAGRAM_TYPE = [
-  'mermaid',
-  'flowchart',
-  'sequence',
-  'plantuml',
-  'vega-lite'
-]
+const DIAGRAM_TYPES = ['flowchart', 'sequence', 'plantuml']
+const DIAGRAM_SELECTOR = DIAGRAM_TYPES.map(type => `code.language-${type}`).join(', ')
 
 class ExportHtml {
   constructor (markdown, muya) {
@@ -58,57 +53,13 @@ class ExportHtml {
   }
 
   async renderDiagram () {
-    const selector = 'code.language-vega-lite, code.language-flowchart, code.language-sequence, code.language-plantuml'
-    const RENDER_MAP = {
-      flowchart: await loadRenderer('flowchart'),
-      sequence: await loadRenderer('sequence'),
-      plantuml: await loadRenderer('plantuml'),
-      'vega-lite': await loadRenderer('vega-lite')
-    }
-    const codes = this.exportContainer.querySelectorAll(selector)
-    for (const code of codes) {
-      const rawCode = unescapeHTML(code.innerHTML)
-      const functionType = (() => {
-        if (/sequence/.test(code.className)) {
-          return 'sequence'
-        } else if (/plantuml/.test(code.className)) {
-          return 'plantuml'
-        } else if (/flowchart/.test(code.className)) {
-          return 'flowchart'
-        } else {
-          return 'vega-lite'
-        }
-      })()
-      const render = RENDER_MAP[functionType]
-      const preParent = code.parentNode
+    for (const code of this.exportContainer.querySelectorAll(DIAGRAM_SELECTOR)) {
+      const type = DIAGRAM_TYPES.find(type => code.classList.contains(`language-${type}`))
       const diagramContainer = document.createElement('div')
-      diagramContainer.classList.add(functionType)
-      preParent.replaceWith(diagramContainer)
-      const options = {}
-      if (functionType === 'sequence') {
-        Object.assign(options, { theme: this.muya.options.sequenceTheme })
-      } else if (functionType === 'vega-lite') {
-        Object.assign(options, {
-          actions: false,
-          tooltip: false,
-          renderer: 'svg',
-          theme: 'latimes' // only render light theme
-        })
-      }
+      diagramContainer.classList.add(type)
+      code.parentNode.replaceWith(diagramContainer)
       try {
-        if (functionType === 'flowchart' || functionType === 'sequence') {
-          const diagram = render.parse(rawCode)
-          diagramContainer.innerHTML = ''
-          diagram.drawSVG(diagramContainer, options)
-        }
-        if (functionType === 'plantuml') {
-          const diagram = render.parse(rawCode)
-          diagramContainer.innerHTML = ''
-          diagram.insertImgElement(diagramContainer)
-        }
-        if (functionType === 'vega-lite') {
-          await render(diagramContainer, JSON.parse(rawCode), options)
-        }
+        await drawDiagram(diagramContainer, type, unescapeHTML(code.innerHTML), this.muya?.options.sequenceTheme)
       } catch {
         diagramContainer.innerHTML = '< Invalid Diagram >'
       }
@@ -142,7 +93,7 @@ class ExportHtml {
           return code
         }
 
-        if (DIAGRAM_TYPE.includes(lang)) {
+        if (lang === 'mermaid' || DIAGRAM_TYPES.includes(lang)) {
           return code
         }
 

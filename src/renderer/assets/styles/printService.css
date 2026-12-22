@@ -66,16 +66,14 @@ body article.print-container {
   body article.markdown-body .flowchart,
   body article.markdown-body .sequence,
   body article.markdown-body .plantuml,
-  body article.markdown-body .mermaid,
-  body article.markdown-body .vega-embed {
+  body article.markdown-body .mermaid {
     text-align: center;
   }
   body article.markdown-body .flowchart > svg,
   body article.markdown-body .sequence > svg,
   body article.markdown-body .plantuml > svg,
   body article.markdown-body .plantuml > img,
-  body article.markdown-body .mermaid > svg,
-  body article.markdown-body .vega-embed > svg {
+  body article.markdown-body .mermaid > svg {
     max-width: 100%;
   }
 }

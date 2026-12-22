@@ -133,7 +133,7 @@ function optionsFor ({ focus, theme, isHtmlEnabled, spellcheckerEnabled, ...rest
     ...(focus !== undefined && { focusMode: focus }),
     ...(isHtmlEnabled !== undefined && { disableHtml: !isHtmlEnabled }),
     ...(spellcheckerEnabled !== undefined && { spellcheckEnabled: spellcheckerEnabled }),
-    ...(theme !== undefined && { mermaidTheme: dark ? 'dark' : 'default', vegaTheme: dark ? 'dark' : 'latimes' })
+    ...(theme !== undefined && { mermaidTheme: dark ? 'dark' : 'default' })
   }
 }
 
