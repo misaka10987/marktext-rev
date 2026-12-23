@@ -1,6 +1,6 @@
 {
   "name": "marktext",
-  "version": "0.17.1",
+  "version": "0.17.2",
   "description": "Next generation markdown editor",
   "license": "MIT",
   "main": "./dist/electron/main.js",

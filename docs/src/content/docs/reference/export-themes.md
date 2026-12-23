@@ -23,3 +23,17 @@ A theme currently only have a name (`A-z0-9 -`) that is defined by a CSS comment
   /* ... */
 }
 ```
+
+### PDF and print background
+
+Set `--export-page-background` on `:root` in your export theme to use the same paper color for the document, print container, and page margins. The default is white (`#fff`).
+
+```css
+/** Cream **/
+
+:root {
+  --export-page-background: #fff4de;
+}
+```
+
+If your theme already sets `background-color` on `.markdown-body`, move that color to the variable to include the margins. A background set directly on `.markdown-body` only affects the content. For dark paper, choose a contrasting text color in your theme.
